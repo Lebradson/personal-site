@@ -1,0 +1,139 @@
+/* ── buttons ────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  font-family: var(--sans); font-size: var(--fs-sm);
+  font-weight: 600; letter-spacing: 0.03em;
+  padding: 0.65rem 1.25rem; border-radius: var(--pill);
+  border: 1px solid transparent; cursor: pointer;
+  text-decoration: none; white-space: nowrap;
+  transition: all 0.2s var(--ease);
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-hov); color: #fff; transform: translateY(-1px); }
+
+.btn--outline { background: transparent; color: var(--ink); border-color: var(--border); }
+.btn--outline:hover { border-color: var(--ink); color: var(--ink); }
+
+.btn--tint { background: var(--accent-08); color: var(--accent-ink); }
+.btn--tint:hover { background: var(--accent-14); color: var(--accent-ink); }
+
+.btn--sm { padding: 0.4rem 0.85rem; font-size: 0.8rem; }
+
+/* icon-only circle */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid var(--ink); background: var(--ink);
+  color: #fff; cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.icon-btn:hover {
+  color: #fff; background: #000; border-color: #000;
+  transform: translateY(-2px);
+}
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* ── cards ──────────────────────────────────────── */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(0,0,0,0.01)), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+.rcard,
+.pcard,
+.tcard {
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(0,0,0,0.02)), var(--surface);
+}
+
+/* ── badges & tags ──────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--s1);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm); font-family: var(--sans);
+}
+.badge--accent { background: var(--accent-08); color: var(--accent-ink); }
+.badge--status { background: var(--amber-bg); color: var(--amber); }
+.badge--status::before { content: "●"; font-size: 0.6em; }
+
+.tag {
+  display: inline-flex; align-items: center;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em;
+  padding: 0.2rem 0.7rem; border-radius: var(--pill);
+  border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--sans); white-space: nowrap;
+}
+.tag--accent { background: var(--accent-08); color: var(--accent-ink); border-color: transparent; }
+.tag--ink    { background: var(--bg-alt);   color: var(--ink);        border-color: transparent; }
+
+.tag-row, .badge-row, .link-row {
+  display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center;
+}
+
+/* ── highlighter mark ───────────────────────────── */
+.mark {
+  background: var(--accent-14);
+  padding: 0.1em 0.25em;
+  border-radius: 3px;
+  color: inherit;
+}
+
+/* ── chip (about-thesis verbs) ──────────────────── */
+.chip {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--ink);
+}
+.thesis strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ── modal (project details) ──────────────────── */
+.modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: none; align-items: center; justify-content: center;
+  padding: var(--s5);
+}
+.modal.is-open { display: flex; }
+.modal-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+.modal-content {
+  position: relative; z-index: 1001;
+  background: var(--bg); border-radius: var(--radius);
+  max-width: 52rem; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.3s var(--ease);
+}
+@keyframes slideUp {
+  from { transform: translateY(2rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-close {
+  position: sticky; top: 0; right: 0;
+  width: 2.5rem; height: 2.5rem; padding: var(--s3);
+  background: none; border: 0; cursor: pointer;
+  color: var(--ink); display: flex; align-items: center; justify-content: center;
+  transition: color 0.2s var(--ease);
+}
+.modal-close:hover { color: var(--accent); }
+.modal-close svg { width: 20px; height: 20px; }
+.modal-body {
+  padding: var(--s6);
+}
+.modal-body h1 { font-size: var(--fs-h2); margin-bottom: var(--s4); }
+.modal-body h2 { font-size: var(--fs-h3); margin: var(--s6) 0 var(--s3); }
+.modal-body p { margin-bottom: var(--s4); line-height: 1.7; }
+.modal-body img { margin: var(--s5) 0; border-radius: var(--radius-sm); }
+.modal-body ul, .modal-body ol { margin-bottom: var(--s4); padding-left: var(--s5); }
+.modal-body li { margin-bottom: var(--s2); }

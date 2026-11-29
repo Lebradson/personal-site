@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "name": "Brady Souma",
+    "nickname": "B",
+    "monogram": "BS",
+    "role": "Bioingénierie + Électronique",
+    "dept": "Georgia Institute of Technology",
+    "portrait": "assets/img/portrait.jpg",
+    "lastUpdated": "Août 2026"
+  },
+  "nav": {
+    "about": "À propos",
+    "professional": "Professionnel",
+    "creative": "Créatif",
+    "outreach": "Engagement",
+    "contact": "Contact"
+  },
+  "head": {
+    "about": "À propos",
+    "professional": "Professionnel",
+    "creative": "Créatif",
+    "outreach": "Engagement",
+    "contact": "Contact"
+  },
+  "ui": {
+    "email": "Email",
+    "cv": "CV",
+    "news": "Actualités",
+    "stack": "Stack",
+    "live": "En direct",
+    "repo": "Code",
+    "demo": "Démo",
+    "writeup": "Article",
+    "more": "Afficher plus",
+    "address": "Localisation",
+    "lastUpdated": "Dernière mise à jour",
+    "wip": "En cours",
+    "shipped": "Livré",
+    "research": "Recherche",
+    "engineering": "Ingénierie",
+    "producer": "Construire une mentalité de producteur",
+    "debunking": "Démystification",
+    "initiatives": "Initiatives que je produis",
+    "community": "Service communautaire"
+  },
+  "hero": {
+    "kicker": "BONJOUR, JE SUIS",
+    "affiliation": [
+      { "label": "Georgia Institute of Technology", "url": "https://www.gatech.edu/" },
+      { "label": "Howard University", "url": "https://www.howard.edu/" }
+    ],
+    "keywords": ["BIOINGÉNIERIE", "CAPTATION", "DESIGN CENTRÉ SUR L'HUMAIN"],
+    "actions": { "email": "hello@bradysouma.com", "cv": "assets/files/cv.pdf" },
+    "socials": [
+      { "type": "github", "url": "https://github.com/Lebradson" },
+      { "type": "linkedin", "url": "https://www.linkedin.com/in/brady-souma" },
+      { "type": "mic", "url": "" },
+      { "type": "youtube", "url": "" }
+    ]
+  },
+  "about": {
+    "thesis": "Je conçois des systèmes qui {perçoivent}, {soutiennent} et {améliorent}.",
+    "paragraphs": [
+      "Brady Souma est étudiant en bioingénierie et en génie électrique au Georgia Tech, avec une base en génie électrique et en informatique à la Howard University. Il s'intéresse à l'intersection entre la médecine, la captation de données et le design centré sur l'humain.",
+      "Originaire du Cameroun, Brady a déménagé aux États-Unis pour poursuivre ses études supérieures et travaille aujourd'hui sur des technologies qui améliorent la vie quotidienne grâce à un génie concret et accessible. Son travail s'étend à l'acoustique, aux dispositifs portables, à l'interaction homme-machine et au design de dispositifs médicaux.",
+      "Il a collaboré avec des équipes universitaires et industrielles, notamment Apple, Meta, Truist et des groupes de recherche de la Howard University et de Purdue University. Il est particulièrement motivé par les projets qui transforment la recherche technique en bénéfice concret pour les communautés et les individus."
+    ],
+    "footnote": "Anciennement à la Howard University et dans des collaborations de recherche en ingénierie et santé."
+  },
+  "news": [
+    { "date": "Août 2026", "text": "Poursuite des travaux de recherche au Georgia Tech, dans le cadre de projets à l'intersection de la médecine et de la captation de données." },
+    { "date": "Juin 2026", "text": "Développement et raffinement de travaux qui relient le design centré sur l'humain à des systèmes d'ingénierie concrets." },
+    { "date": "Mars 2026", "text": "Élargissement des collaborations entre recherche et industrie, tout en restant ancré dans l'innovation accessible et axée sur les étudiants." }
+  ],
+  "professional": {
+    "research": {
+      "intro": "Je travaille à l'intersection de la captation, de la médecine et de l'ingénierie centrée sur l'humain, avec une attention particulière aux systèmes à la fois rigoureux et utiles socialement.",
+      "items": [
+        {
+          "category": "CAPTURE",
+          "tagline": "INDICATIONS HUMAINES AU NIVEAU DE L'APPAREIL",
+          "title": "Systèmes de capture centrés sur l'humain",
+          "img": "assets/img/research/one.jpg",
+          "body": "Je m'intéresse aux systèmes de captation qui reflètent la façon dont les gens bougent, ressentent et interagissent avec le monde. Cela inclut les signaux biomédicaux, les interfaces accessibles et les pipelines de données pratiques qui rendent l'expérience humaine plus lisible pour les chercheurs et les concepteurs.",
+          "tags": [{ "label": "Georgia Tech", "tone": "ink" }, { "label": "Dispositifs portables" }]
+        },
+        {
+          "category": "INTERACTION",
+          "tagline": "TECHNOLOGIE AU SERVICE DES PERSONNES",
+          "title": "IHM et accessibilité",
+          "img": "assets/img/research/two.jpg",
+          "body": "De bons systèmes ne fonctionnent pas seulement — ils s'adaptent aux personnes qui les utilisent. Mon intérêt pour l'IHM porte sur les interfaces et les expériences intuitives, inclusives et ancrées dans les besoins réels des utilisateurs.",
+          "tags": [{ "label": "Interaction homme-machine", "tone": "ink" }]
+        },
+        {
+          "category": "SYSTÈMES",
+          "tagline": "DU LABO À L'IMPACT",
+          "title": "Conception de dispositifs médicaux",
+          "img": "assets/img/research/three.jpg",
+          "body": "Je suis motivé par les technologies qui peuvent être traduites en résultats concrets pour la santé. Cela inclut la façon dont la captation, le traitement du signal et l'expérience utilisateur se réunissent dans des systèmes médicaux réels.",
+          "tags": [{ "label": "Dispositifs médicaux" }]
+        }
+      ]
+    },
+    "engineering": {
+      "note": "Travaux sélectionnés. Voir ==GitHub== pour plus d'informations.",
+      "items": [
+        {
+          "kind": "Outil",
+          "year": "2026",
+          "status": "wip",
+          "title": "Plateforme de captation adaptative",
+          "thumb": "assets/img/projects/one.jpg",
+          "note": "Prototype pour la collecte et l'analyse de données humaines multimodales.",
+          "stack": ["Python", "Systèmes embarqués", "Visualisation de données"],
+          "role": "Projet solo · recherche, design et prototypage",
+          "links": {
+            "live": "",
+            "repo": "https://github.com/Lebradson",
+            "demo": "",
+            "writeup": ""
+          },
+          "detail": "Ce projet explore comment les pipelines de captation peuvent s'adapter au comportement humain, aux contraintes environnementales et aux conditions réelles du monde sans perdre leur utilité ni leur lisibilité. L'objectif est de transformer des signaux complexes en connaissances exploitables pour la prise de décision et le design."
+        },
+        {
+          "kind": "Recherche",
+          "year": "2025",
+          "status": "shipped",
+          "title": "Systèmes humains sensibles au contexte",
+          "thumb": "assets/img/projects/two.jpg",
+          "stack": ["Traitement du signal", "Recherche UX", "Design de systèmes"],
+          "role": "Travail collaboratif · design, prototypage et synthèse de recherche",
+          "links": { "repo": "https://github.com/Lebradson" },
+          "detail": "Ce travail étudie comment le contexte et les contraintes des utilisateurs influencent la conception de systèmes, surtout dans les projets où le comportement humain et la performance technique doivent être considérés ensemble. L'accent est mis sur la création de systèmes utiles, pas seulement techniquement performants."
+        }
+      ]
+    }
+  },
+  "creative": {
+    "producer": {
+      "intro": "Je construis une pratique créative autour du storytelling, de la réflexion et de la rendre plus accessible pour de plus larges publics.",
+      "items": [
+        { "title": "Producer Mindset", "meta": "2026", "body": "Une série réflexive sur la création avec intention, la compréhension des besoins du public et la transformation du travail technique en récits clairs." },
+        { "title": "Notes sur le processus créatif", "meta": "2025", "body": "Courtes réflexions sur la communication, la pensée de design et les habitudes qui rendent le travail d'ingénierie plus durable et plus expressif." }
+      ]
+    },
+    "debunking": {
+      "intro": "J'aime simplifier les idées complexes et remettre en question les idées reçues pour aider les gens à mieux comprendre les systèmes qui les entourent.",
+      "items": [
+        { "title": "Pourquoi un bon génie n'est pas seulement un bon code", "meta": "2025", "body": "Une explication succincte de la différence entre capacité technique et conception centrée sur l'utilisateur." },
+        { "title": "Ce que les gens comprennent mal à propos des dispositifs médicaux", "meta": "2024", "body": "Un article explicatif sur le lien entre la pensée systémique, l'utilisabilité et l'adoption dans la vie réelle." }
+      ]
+    }
+  },
+  "outreach": {
+    "initiatives": {
+      "intro": "Je produis et soutiens des initiatives qui relient l'ingénierie aux besoins de la communauté, au mentorat et au développement étudiant.",
+      "items": [
+        {
+          "title": "Accès aux STEM et mentorat", "meta": "2023–2026",
+          "body": "Encourager les étudiants à poursuivre des études d'ingénierie grâce à des points d'entrée concrets et abordables dans le travail technique et la recherche.",
+          "imageCarousel": [
+            { "image": "assets/img/pics/stem-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." },
+            { "image": "assets/img/pics/stem-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." },
+            { "image": "assets/img/pics/stem-3.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." }
+          ]
+        },
+        {
+          "title": "Innovation centrée sur l'étudiant", "meta": "2024–2026",
+          "body": "Soutenir des projets qui placent l'expérience vécue, la praticité et la résolution de problèmes orientée service au centre.",
+          "imageCarousel": [
+            { "image": "assets/img/pics/innovation-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'une activité Innovation centrée sur l'étudiant." },
+            { "image": "assets/img/pics/innovation-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'une activité Innovation centrée sur l'étudiant." }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "intro": "Je valorise le service qui va au-delà de la salle de classe et se traduit par du mentorat, de l'accès et la construction de confiance.",
+      "items": [
+        {
+          "title": "Développement communautaire et bien-être holistique des jeunes", "meta": "Buffalo, NY · 2024–2026",
+          "body": "Travailler avec des jeunes et des initiatives centrées sur la communauté afin de renforcer le bien-être, l'accès et les opportunités.",
+          "imageCarousel": [
+            { "image": "assets/img/website_pics/img_0941-1.jpg" },
+            { "image": "assets/img/website_pics/img_0942-1.jpg" },
+            { "image": "assets/img/website_pics/img_0943-1.jpg" },
+            { "image": "assets/img/website_pics/img_0944.jpg" },
+            { "image": "assets/img/website_pics/img_1475.webp" },
+            { "image": "assets/img/website_pics/img_2113.jpeg" },
+            { "image": "assets/img/website_pics/img_2158.jpeg" },
+            { "image": "assets/img/website_pics/img_2218.jpeg" },
+            { "image": "assets/img/website_pics/img_2221.jpeg" },
+            { "image": "assets/img/website_pics/img_2495.jpeg" },
+            { "image": "assets/img/website_pics/img_3990.jpeg" },
+            { "image": "assets/img/website_pics/img_3992.jpg" },
+            { "image": "assets/img/website_pics/img_3995.jpg" },
+            { "image": "assets/img/website_pics/img_4314.jpg" },
+            { "image": "assets/img/website_pics/img_4322.jpg" },
+            { "image": "assets/img/website_pics/img_4420-1.jpg" }
+          ]
+        },
+        {
+          "title": "Ambassadeur et défenseur étudiant", "meta": "Thurgood Marshall College Fund · 2023–2026",
+          "body": "Soutenir les étudiants par le plaidoyer, les réseaux et les programmes conçus autour de l'accès et du leadership.",
+          "imageCarousel": [
+            { "image": "assets/img/pics/ambassador-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'un événement Ambassadeur et défenseur étudiant." },
+            { "image": "assets/img/pics/ambassador-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'un événement Ambassadeur et défenseur étudiant." }
+          ]
+        }
+      ]
+    }
+  },
+  "contact": {
+    "email": "hello@bradysouma.com",
+    "address": ["Atlanta, Géorgie", "États-Unis"],
+    "blurbTitle": "Connectons-nous",
+    "blurb": "Ouvert aux collaborations, aux conversations réfléchies et aux opportunités à l'intersection de l'ingénierie, de la santé et du design centré sur l'humain."
+  }
+}

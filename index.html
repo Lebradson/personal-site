@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brady Souma — Bioengineering & Electrical Engineering</title>
+<meta name="description" content="Brady Souma is a bioengineering and electrical engineering student working at the intersection of sensing, medicine, and human-centered design.">
+<meta property="og:title" content="Brady Souma — Bioengineering & Electrical Engineering">
+<meta property="og:description" content="Brady Souma is a bioengineering and electrical engineering student working at the intersection of sensing, medicine, and human-centered design.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/portrait.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/carousel.css">
+
+<!-- set theme before first paint to avoid flash -->
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="bg-texture" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="monogram" href="#top" data-i18n="meta.monogram">YN</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#professional" data-i18n="nav.professional">Professional</a></li>
+      <li><a href="#creative" data-i18n="nav.creative">Creative</a></li>
+      <li><a href="#outreach" data-i18n="nav.outreach">Outreach</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" id="theme-btn" aria-label="Toggle theme"></button>
+      <button class="icon-btn lang-btn" id="lang-btn" aria-label="Switch language">FR</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <header class="hero" id="hero"></header>
+
+  <section class="section" id="about">
+    <div class="section-head"><h2 data-i18n="head.about">About</h2></div>
+    <div class="about-grid">
+      <div id="about-main"></div>
+      <aside class="news" id="news"></aside>
+    </div>
+  </section>
+
+  <section class="section" id="professional">
+    <button class="section-head section-toggle" aria-expanded="true" aria-controls="professional-body">
+      <h2 data-i18n="head.professional">Professional</h2>
+      <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="section-body" id="professional-body"><div class="section-body-inner">
+
+      <div class="subsection">
+        <h3 data-i18n="ui.research">Research</h3>
+        <p class="research-intro" id="research-intro"></p>
+        <div class="research-grid" id="research-grid"></div>
+      </div>
+
+      <div class="subsection">
+        <h3 data-i18n="ui.engineering">Engineering</h3>
+        <p class="note" id="projects-note"></p>
+        <div class="projects-list" id="projects-list"></div>
+      </div>
+
+    </div></div>
+  </section>
+
+  <section class="section" id="creative">
+    <button class="section-head section-toggle" aria-expanded="true" aria-controls="creative-body">
+      <h2 data-i18n="head.creative">Creative</h2>
+      <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="section-body" id="creative-body"><div class="section-body-inner">
+
+      <div class="subsection">
+        <h3 data-i18n="ui.producer">Building a Producer Mindset Podcast</h3>
+        <div class="carousel" id="producer-carousel" data-autoplay="true" data-interval="5000"></div>
+      </div>
+
+      <div class="subsection">
+        <h3 data-i18n="ui.debunking">Debunking</h3>
+        <div class="carousel" id="debunking-carousel" data-autoplay="true" data-interval="5000"></div>
+      </div>
+
+    </div></div>
+  </section>
+
+  <section class="section" id="outreach">
+    <button class="section-head section-toggle" aria-expanded="true" aria-controls="outreach-body">
+      <h2 data-i18n="head.outreach">Outreach</h2>
+      <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="section-body" id="outreach-body"><div class="section-body-inner">
+
+      <!--
+      <div class="subsection">
+        <h3 data-i18n="ui.initiatives">I Produce Initiatives</h3>
+        <div class="outreach-list" id="initiatives-list"></div>
+      </div>
+      -->
+
+      <div class="subsection">
+        <h3 data-i18n="ui.community">Community Service</h3>
+        <div class="outreach-list" id="community-list"></div>
+      </div>
+
+    </div></div>
+  </section>
+
+</main>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head"><h2 data-i18n="head.contact">Contact</h2></div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap" id="footer"></div>
+</footer>
+
+<button class="icon-btn" id="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Project Detail Modal -->
+<div class="modal" id="project-modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
