@@ -75,18 +75,22 @@ function renderAbout(d) {
 /* ── research ─────────────────────────────────── */
 function renderResearch(d) {
   $("research-intro").innerHTML = md(d.professional?.research?.intro || "");
+  /* same horizontal card structure as engineering projects */
   $("research-grid").innerHTML = (d.professional?.research?.items || []).map((r, idx) => `
-    <article class="card rcard">
-      ${r.img ? `<img class="rcard-img" src="${esc(r.img)}" alt="${esc(r.title)}">` : ""}
-      <div class="rcard-body">
-        <p class="kicker rcard-kicker"><span class="cat">${esc(r.category)}</span>
-          ${r.tagline ? ` · ${esc(r.tagline)}` : ""}</p>
-        <div class="rcard-rule"></div>
+    <article class="card pcard">
+      ${r.img ? `<img class="pcard-thumb" src="${esc(r.img)}" alt="${esc(r.title)}">` : "<div></div>"}
+      <div class="pcard-main">
+        <div class="badge-row">
+          ${r.category ? `<span class="badge badge--accent">${esc(r.category)}</span>` : ""}
+        </div>
         <h3>${esc(r.title)}</h3>
-        <p>${md(r.body)}</p>
+        ${r.tagline ? `<p class="prole">${esc(r.tagline)}</p>` : ""}
+        ${r.body ? `<p class="detail">${md(r.body)}</p>` : ""}
         ${(r.tags || []).length ? `<div class="tag-row">${r.tags.map((t) =>
           `<span class="tag${t.tone ? ` tag--${t.tone}` : ""}">${esc(t.label)}</span>`).join("")}</div>` : ""}
-        ${r.details ? `<button class="btn btn--sm btn--tint open-modal" data-type="research" data-index="${idx}" aria-label="Read more">${svg("link")}Read More</button>` : ""}
+        <div class="link-row">
+          ${r.details ? `<button class="btn btn--sm btn--tint open-modal" data-type="research" data-index="${idx}" aria-label="Read more">${svg("link")}Read More</button>` : ""}
+        </div>
       </div>
     </article>`).join("");
 }

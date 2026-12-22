@@ -49,7 +49,7 @@ a:hover { color: var(--muted); }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s5); }
 
-.section { padding: var(--s9) 0; position: relative; }
+.section { padding: var(--s8) 0; position: relative; }
 .section + .section { border-top: none; }
 
 .kicker {
@@ -62,7 +62,7 @@ a:hover { color: var(--muted); }
 }
 
 /* section header: serif title + thick black rule */
-.section-head { margin-bottom: var(--s7); }
+.section-head { margin-bottom: var(--s6); }
 .section-head h2 { font-size: var(--fs-h2); margin-bottom: var(--s3); }
 .section-head::after {
   content: ""; display: none;

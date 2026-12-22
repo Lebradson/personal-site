@@ -10,8 +10,8 @@
 }
 .btn svg { width: 16px; height: 16px; flex: none; }
 
-.btn--primary { background: var(--accent); color: #fff; }
-.btn--primary:hover { background: var(--accent-hov); color: #fff; transform: translateY(-1px); }
+.btn--primary { background: var(--accent); color: var(--bg); }
+.btn--primary:hover { background: var(--accent-hov); color: var(--bg); transform: translateY(-1px); }
 
 .btn--outline { background: transparent; color: var(--ink); border-color: var(--border); }
 .btn--outline:hover { border-color: var(--ink); color: var(--ink); }
@@ -34,6 +34,30 @@
   transform: translateY(-2px);
 }
 .icon-btn svg { width: 18px; height: 18px; }
+
+/* dark mode: outlined like the CV button instead of a bright white disc */
+[data-theme="dark"] .icon-btn {
+  background: transparent; border-color: var(--border); color: var(--muted);
+}
+[data-theme="dark"] .icon-btn:hover {
+  background: var(--accent-08); border-color: var(--muted); color: var(--ink);
+}
+[data-theme="dark"] #to-top { background: var(--surface); }
+
+/* dark mode: filled buttons (Email, Listen, Watch) match the CV outline style */
+[data-theme="dark"] .btn--primary {
+  background: transparent; color: var(--ink); border-color: var(--border);
+}
+/* hover: Email / CV / Listen / Watch match the round social icons */
+.btn--primary:hover,
+.btn--outline:hover {
+  background: #000; border-color: #000; color: #fff;
+  transform: translateY(-2px);
+}
+[data-theme="dark"] .btn--primary:hover,
+[data-theme="dark"] .btn--outline:hover {
+  background: var(--accent-08); border-color: var(--muted); color: var(--ink);
+}
 
 /* ── cards ──────────────────────────────────────── */
 .card {

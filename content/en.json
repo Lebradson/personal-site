@@ -61,11 +61,11 @@
   "about": {
     "thesis": "I help {build systems} that bring hospital technology to {home}.",
     "paragraphs": [
-      "**Brady Souma is a graduate student in bioengineering and electrical engineering at Georgia Tech, with a foundation in electrical engineering and computer science from Howard University. He is interested in the intersection of medicine, sensing, and human-centered engineering.**",
-      "Originally from Cameroon, Brady moved to the United States to pursue higher education and now works on technologies that improve everyday life through practical, accessible engineering. His work spans acoustics, wearables, human-computer interaction, and medical device design.",
-      "He has collaborated with teams across academia and industry, including **Apple, Meta, Truist**, and research groups at **Howard University** and **Purdue University**. He is especially motivated by projects that translate technical research into real-world solutions that expand affordable access to healthcare."
+      "**I am a graduate student in bioengineering and electrical engineering at Georgia Tech, with a foundation in electrical engineering and computer science from Howard University. I am interested in the intersection of medicine, sensing, and human-centered engineering.**",
+      "Originally from Cameroon, I moved to the United States to pursue higher education and now work on technologies that improve everyday life through practical, accessible engineering. My work spans acoustics, wearables, human-computer interaction, and medical device design.",
+      "I have collaborated with teams across academia and industry, including **Apple, Meta, Truist**, and research groups at **Howard University** and **Purdue University**. I am especially motivated by projects that translate technical research into real-world solutions that expand affordable access to healthcare."
     ],
-    "footnote": "Graduated from Howard University in May 2025 and pursuing a thesis masters at Georgia Tech in bioengineering and biomedical engineering."
+    "footnote": "I graduated from Howard University in May 2025 and am pursuing a thesis master's at Georgia Tech in bioengineering and biomedical engineering."
   },
   "news": [
     { "date": "Aug 2026", "text": "Just wrapped up my fourth internship at Apple, this time with the health sensing hardware team. Such an amazing experience! Check out my latest LinkedIn post." },
@@ -247,7 +247,7 @@
                 "paragraphs": [
                   "Version 1 showed that the measurement idea worked, but it took five breadboards, a benchtop function generator, and a USB cable to a PC. For Version 2 I set out to shrink the whole system into a single custom PCB small enough to wear on the leg, and to measure full complex impedance (magnitude *and* phase) instead of magnitude alone.",
                   "I built the new design around two chips: the **Analog Devices AD5940**, an integrated analog front end made for bioimpedance and electrochemical measurements, and a **Nordic nRF52832** Bluetooth Low Energy SoC, which runs the device and streams data wirelessly to a phone or laptop.",
-                  "[TBD: timeline, e.g. \"Designed and brought up over Fall 2026 as an independent / thesis-related project.\"]"
+                  "This version was is an essential portion of my MS Thesis work at Georgia Tech that seeks to invesitgate whether muscle impedance measured during dynamic excercised conditions can be reliably used to track musle damage in real time. I decided to focus on the hamstrings due to prominent injury rates in  athletes from Emory University's women soccer team. "
                 ]
               },
               {
@@ -255,11 +255,11 @@
                 "paragraphs": [
                   "Most of the discrete Version 1 signal chain now sits inside one chip. The AD5940 has an on-chip waveform generator and excitation amplifier, which replace the DDS and Howland current source. It also has a programmable switch matrix for routing excitation and sense electrodes, a high-speed transimpedance amplifier, and a 16-bit ADC.",
                   "The most important feature is its **hardware DFT engine**. It computes the real and imaginary parts of the measured signal on-chip, which is exactly the I/Q demodulation that Version 1 had to drop because of part delays. Each measurement now gives both resistance and reactance, so fluid shifts inside and outside the cells can be separated.",
-                  "The AD5940 supports 4-wire (tetrapolar) bioimpedance measurements, so the Version 1 electrode configuration carries over. Excitation frequency is [TBD: e.g. 50 kHz / 100 kHz / swept range], with excitation current kept within body-safe limits."
+                  "The AD5940 supports 4-wire (tetrapolar) bioimpedance measurements, so the Version 1 electrode configuration carries over. Excitation frequency uses dual frequency (5khz and 100khz) during motion and full sweep at 'stable' istances identfied using other sensors, with excitation current kept within body-safe limits set by IEC 60601-1 standards. I decided to use these set of frequencies due to their previous success in litterature for differentiatng injured & inflammed muscle tissue from healthy tissue (Ozmen et al and Rukvoke et al)."
                 ],
                 "list": [
                   "Waveform generator + excitation buffer → replaces AD9833 DDS + Howland source",
-                  "Internal switch matrix → replaces the rotary switch for selecting electrode pairs [TBD: confirm channel count / external MUX if used]",
+                  "The switch matrix was also replaced with dry flexible serpentine tetrapolar electrodes. They are connected to the PCB via a FFC connector and a flex cable. The FFC connector allows for easy removal of the electrodes for cleaning and replacement.",
                   "Hardware DFT (real + imaginary) → replaces phase shifters, comparators, and AD835 multipliers",
                   "16-bit ADC + sequencer → replaces ADS1115 and most of the Arduino polling logic"
                 ]
@@ -267,23 +267,23 @@
               {
                 "title": "PCB design",
                 "paragraphs": [
-                  "I designed the board in [TBD: KiCad / Altium] as a [TBD: e.g. 4-layer, 35 × 25 mm] PCB. The layout keeps the AD5940's analog section away from the nRF52832's radio and digital switching. The board has a solid ground plane, short sense traces, and careful decoupling around the AFE's reference and supply pins.",
-                  "The two chips talk over **SPI**, and the AD5940's interrupt line wakes the MCU when a measurement is ready. The RF section follows Nordic's reference layout, with a [TBD: chip / PCB trace] antenna and a ground keep-out zone under it.",
-                  "Power comes from a [TBD: e.g. 3.7 V LiPo] battery through an onboard charger and a low-noise LDO. Every electrode line has series resistors, DC-blocking capacitors, and ESD protection, so no DC current can reach the skin and fault currents stay limited."
+                  "I designed the board in  Altium as a [4-layer, 35 × 25 mm PCB. The layout keeps the AD5940's analog section away from the nRF52832's radio. The board has a solid ground plane, short sense traces, and careful decoupling around the AFE's reference and supply pins.",
+                  "The two chips talk over SPI and the RF section follows Nordic's reference layout, with a chip antenna and a ground keep-out zone under it.",
+                  "Power comes from a  3.7 V LiPo battery through an onboard charger and a low-noise LDO. Every electrode line has series resistors, DC-blocking capacitors, and ESD protection, so no DC current can reach the skin and fault currents stay limited."
                 ],
                 "list": [
                   "MCU / radio: Nordic nRF52832 (BLE 5)",
                   "Analog front end: Analog Devices AD5940",
                   "Interface: SPI + GPIO interrupt",
-                  "Power: [TBD: battery, charger IC, regulator]",
-                  "Electrode interface: [TBD: snap connectors / flex cable to electrode band]",
-                  "Board: [TBD: layer count, dimensions, fab house]"
+                  "Power: battery, charger IC, regulator",
+                  "Electrode interface: FFC connectors flex cable to electrodes",
+                  "Board:  4 layer count, 35 × 25 mm"
                 ]
               },
               {
                 "title": "Firmware and BLE streaming",
                 "paragraphs": [
-                  "The firmware is written in C with [TBD: nRF Connect SDK / Zephyr]. At startup the nRF52832 configures the AD5940's sequencer for a repeating impedance measurement. After that the AFE runs on its own, and the MCU only wakes to read DFT results from the FIFO over SPI.",
+                  "The firmware is written in C with  nRF Connect SDK. At startup the nRF52832 configures the AD5940's sequencer for a repeating impedance measurement. After that the AFE runs on its own, and the MCU only wakes to read DFT results from the FIFO over SPI.",
                   "The MCU converts the real and imaginary values into calibrated impedance magnitude and phase using a reference (RCAL) measurement. It then packs the samples into a custom GATT service and sends them as BLE notifications. A [TBD: Python / mobile] app on the receiving side plots impedance in real time and logs it for later analysis.",
                   "Sample rate is about [TBD] measurements per second. Battery life is [TBD] hours of continuous streaming."
                 ]
