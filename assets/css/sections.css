@@ -150,6 +150,8 @@
 .projects-list { display: flex; flex-direction: column; gap: var(--s5); }
 .pcard { display: grid; grid-template-columns: 14rem 1fr; gap: var(--s5); padding: var(--s5); align-items: stretch; }
 .pcard-thumb { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); }
+/* research diagrams: show the whole image at its natural shape, centered */
+.pcard-thumb--fit { height: auto; align-self: center; object-fit: contain; background: #fff; }
 .pcard-main { min-width: 0; }
 .pcard .badge-row { margin-bottom: var(--s3); }
 .pcard h3 { font-size: var(--fs-h3); margin-bottom: var(--s2); }

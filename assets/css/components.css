@@ -159,5 +159,11 @@
 .modal-body h2 { font-size: var(--fs-h3); margin: var(--s6) 0 var(--s3); }
 .modal-body p { margin-bottom: var(--s4); line-height: 1.7; }
 .modal-body img { margin: var(--s5) 0; border-radius: var(--radius-sm); }
+.modal-body figure { margin: var(--s5) 0; }
+.modal-body figure img { margin: 0; }
+.modal-body figcaption {
+  margin-top: var(--s2); font-size: var(--fs-sm);
+  color: var(--muted); font-style: italic; text-align: center;
+}
 .modal-body ul, .modal-body ol { margin-bottom: var(--s4); padding-left: var(--s5); }
 .modal-body li { margin-bottom: var(--s2); }

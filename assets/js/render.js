@@ -78,7 +78,7 @@ function renderResearch(d) {
   /* same horizontal card structure as engineering projects */
   $("research-grid").innerHTML = (d.professional?.research?.items || []).map((r, idx) => `
     <article class="card pcard">
-      ${r.img ? `<img class="pcard-thumb" src="${esc(r.img)}" alt="${esc(r.title)}">` : "<div></div>"}
+      ${r.img ? `<img class="pcard-thumb pcard-thumb--fit" src="${esc(r.img)}" alt="${esc(r.title)}">` : "<div></div>"}
       <div class="pcard-main">
         <div class="badge-row">
           ${r.category ? `<span class="badge badge--accent">${esc(r.category)}</span>` : ""}
@@ -155,12 +155,17 @@ function attachModalHandlers(d) {
             html += `<p>${md(para)}</p>`;
           });
         }
-        if (s.image) {
-          html += `<img src="${esc(s.image)}" alt="${esc(s.title)}">`;
-        }
-        if (s.images) {
-          html += s.images.map((img) => `<img src="${esc(img)}" alt="${esc(s.title)}">`).join("");
-        }
+        /* an image is a path string, or { "src": "...", "caption": "..." } */
+        const fig = (img, cap) => {
+          const src = typeof img === "string" ? img : img?.src;
+          const caption = typeof img === "string" ? cap : img?.caption;
+          if (!src) return "";
+          return caption
+            ? `<figure><img src="${esc(src)}" alt="${esc(caption)}"><figcaption>${md(caption)}</figcaption></figure>`
+            : `<img src="${esc(src)}" alt="${esc(s.title)}">`;
+        };
+        if (s.image) html += fig(s.image, s.caption);
+        if (s.images) html += s.images.map((img) => fig(img)).join("");
         if (s.list) {
           html += `<ul>${s.list.map(item => `<li>${md(item)}</li>`).join("")}</ul>`;
         }

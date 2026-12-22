@@ -44,7 +44,7 @@
     "community": "Community Service"
   },
   "hero": {
-    "kicker": "HELLO, I'M",
+    "kicker": "Salut, I am",
     "affiliation": [
       { "label": "Georgia Institute of Technology", "url": "https://www.gatech.edu/" },
       { "label": "Howard University", "url": "https://www.howard.edu/" }
@@ -53,17 +53,17 @@
     "actions": { "email": "bradysouma007@gmail.com", "cv": "assets/files/resume_fa26.pdf" },
     "socials": [
       { "type": "github", "url": "https://github.com/Lebradson" },
-      { "type": "linkedin", "url": "https://www.linkedin.com/in/brady-souma" },
+      { "type": "linkedin", "url": "https://www.linkedin.com/in/brady-souma/" },
       { "type": "mic", "url": "" },
-      { "type": "youtube", "url": "" }
+      { "type": "youtube", "url": "https://www.youtube.com/@bradysouma9861/" }
     ]
   },
   "about": {
-    "thesis": "I help {build systems} that bring hospital technology to {home}.",
+    "thesis": "I help {build systems} that bring medical technology at {home}.",
     "paragraphs": [
-      "**I am a graduate student in bioengineering and electrical engineering at Georgia Tech, with a foundation in electrical engineering and computer science from Howard University. I am interested in the intersection of medicine, sensing, and human-centered engineering.**",
+      "**I am a graduate student in bioengineering and electrical engineering at Georgia Tech, with a foundation in electrical engineering and computer science from Howard University. I am interested in the intersection of medicine, sensing, and human-centered engineering. Particularly, how we can use all three to create system and tools that enable us to listen to our bodies more carefully.**",
       "Originally from Cameroon, I moved to the United States to pursue higher education and now work on technologies that improve everyday life through practical, accessible engineering. My work spans acoustics, wearables, human-computer interaction, and medical device design.",
-      "I have collaborated with teams across academia and industry, including **Apple, Meta, Truist**, and research groups at **Howard University** and **Purdue University**. I am especially motivated by projects that translate technical research into real-world solutions that expand affordable access to healthcare."
+      "I have collaborated with teams across academia and industry, including **Apple, Meta, Truist**, and research groups at **Howard University** and **Purdue University** and now **Georgia Institute of Technology**. I am especially motivated by projects that translate technical research into real-world solutions that expand affordable access to healthcare."
     ],
     "footnote": "I graduated from Howard University in May 2025 and am pursuing a thesis master's at Georgia Tech in bioengineering and electrical engineering."
   },
@@ -237,7 +237,7 @@
           "category": "WEARABLES",
           "tagline": "Muscle Damage · Version 2",
           "title": "Wearable Bioimpedance Device (Version 2)",
-          "img": "assets/img/website_pics/bioz.png",
+          "img": "assets/img/website_pics/version2_bioz.png",
           "body": "A follow-up to my muscle fatigue project: a custom PCB built around the AD5940 analog front end and an nRF52832 that measures complex impedance in a wearable form factor and streams it over Bluetooth Low Energy.",
           "tags": [{ "label": "PCB Design", "tone": "ink" }, { "label": "BLE" }, { "label": "Embedded Firmware" }],
           "details": {
@@ -257,6 +257,8 @@
                   "The most important feature is its **hardware DFT engine**. It computes the real and imaginary parts of the measured signal on-chip, which is exactly the I/Q demodulation that Version 1 had to drop because of part delays. Each measurement now gives both resistance and reactance. Measured across several frequencies, those values help distinguish changes in the fluid outside the cells from changes in the cells and their membranes.",
                   "The AD5940 supports 4-wire (tetrapolar) measurements, so the Version 1 electrode approach carries over: one pair of electrodes drives current through the muscle and a separate pair senses the voltage, which reduces the influence of electrode contact. The current firmware sweeps 40 log-spaced frequencies from 800 Hz to 180 kHz. The excitation path is designed to keep current within IEC 60601-1 patient-current limits."
                 ],
+                "image": "assets/img/website_pics/ad5940_schem.png",
+                "caption": "AD5940 4-wire bioimpedance measurement path (block diagram adapted from the Analog Devices datasheet): excitation buffer, high-speed TIA, ADC, and hardware DFT.",
                 "list": [
                   "Waveform generator + excitation amplifier → replaces AD9833 DDS + Howland source",
                   "Programmable switch matrix → routes the drive and return electrodes in firmware",
@@ -264,6 +266,7 @@
                   "16-bit ADC → replaces the ADS1115",
                   "Dry, flexible serpentine electrodes → replace the gel electrode ring, and connect through an FFC connector so they are easy to remove for cleaning or replacement"
                 ]
+
               },
               {
                 "title": "PCB design",
@@ -272,6 +275,10 @@
                   "The two chips talk over SPI, and the RF section follows Nordic's reference layout, with a chip antenna and a ground keep-out zone under it.",
                   "Power comes from a 3.7 V LiPo battery through an onboard charger and a low-noise LDO. The electrode interface is designed around series current-limiting resistors and DC-blocking capacitors, which limit fault current and keep DC away from the skin."
                 ],
+                "images": [
+                  { "src": "assets/img/website_pics/v23dv.png", "caption": "3D render of the board: AD5940 (top left), nRF52832 (center), electrode FFC connector (top), USB-C charging circuit (right), and chip antenna (bottom left)." },
+                  { "src": "assets/img/website_pics/v2_schem.png", "caption": "PCB layout (top copper layer), with the analog front end kept apart from the radio and a ground keep-out under the antenna." }
+                ],
                 "list": [
                   "MCU / radio: Nordic nRF52832 (BLE 5)",
                   "Analog front end: Analog Devices AD5940",
@@ -279,7 +286,10 @@
                   "Power: LiPo battery, charger IC, low-noise LDO",
                   "Electrode interface: FFC connector and flex cable",
                   "Board: 4 layers, 35 × 25 mm"
-                ]
+                ],
+                "image": "assets/img/website_pics/v2schem_overview.png",
+                "caption": "Top-level schematic in Altium: power, MCU, and bioimpedance sheets, linked by the supply rails and the SPI and control lines."
+
               },
               {
                 "title": "Firmware and BLE streaming",
@@ -295,7 +305,9 @@
                   "Bring-up took some detective work. At first the nRF52832 could not talk to the AD5940, and I traced the problem to the debug logging pins clashing with the SPI pins. A second board failed for a different reason: the AD5940 was not responding until I reflowed its solder joints. Reading the chip's ID register was my go-to check throughout.",
                   "I then validated two boards on four known resistors from 99.1 to 298 Ω, across all 40 frequencies. Mean magnitude error stayed within 2%, the two boards agreed to within about 0.1 Ω, and the coefficient of variation was roughly 0.06–0.2%. Version 1 measured 2.3% on its own test loads. I also tested both boards on a resistor-capacitor network to exercise the phase measurement.",
                   "Next came the first on-body recordings on the biceps, with the arm flat and flexed. They showed that posture alone can shift the measurement substantially, so the device needs to know how the limb is positioned and whether it is moving."
-                ]
+                ],
+                "image": "assets/img/website_pics/sampledata_v2.png",
+                "caption": "Example recording at 180 kHz over about 60 seconds: impedance magnitude and phase (left), resistance and reactance (right)."
               },
               {
                 "title": "What's next",
