@@ -51,7 +51,7 @@ function renderHero(d) {
       <ul class="keywords">${kw}</ul>
       <div class="actions">
         ${h.actions?.email ? `<a class="btn btn--primary" href="mailto:${esc(h.actions.email)}">${svg("mail")}${esc(d.ui.email)}</a>` : ""}
-        ${h.actions?.cv ? `<a class="btn btn--outline" href="${esc(h.actions.cv)}">${svg("doc")}${esc(d.ui.cv)}</a>` : ""}
+        ${h.actions?.cv ? `<a class="btn btn--outline" href="${esc(h.actions.cv)}" target="_blank" rel="noopener">${svg("doc")}${esc(d.ui.cv)}</a>` : ""}
         ${socials}
       </div>
     </div>`;
