@@ -285,7 +285,7 @@
                 "paragraphs": [
                   "The firmware is written in C with  nRF Connect SDK. At startup the nRF52832 configures the AD5940's sequencer for a repeating impedance measurement. After that the AFE runs on its own, and the MCU only wakes to read DFT results from the FIFO over SPI.",
                   "The MCU converts the real and imaginary values into calibrated impedance magnitude and phase using a reference (RCAL) measurement. It then packs the samples into a custom GATT service and sends them as BLE notifications. A [TBD: Python / mobile] app on the receiving side plots impedance in real time and logs it for later analysis.",
-                  "Sample rate is about [TBD] measurements per second. Battery life is [TBD] hours of continuous streaming."
+                  "Sample rate is about [x] measurements per second. Battery life is [TBD] hours of continuous streaming."
                 ]
               },
               {
