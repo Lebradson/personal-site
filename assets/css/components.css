@@ -10,11 +10,9 @@
 }
 .btn svg { width: 16px; height: 16px; flex: none; }
 
-.btn--primary { background: var(--accent); color: var(--bg); }
-.btn--primary:hover { background: var(--accent-hov); color: var(--bg); transform: translateY(-1px); }
-
-.btn--outline { background: transparent; color: var(--ink); border-color: var(--border); }
-.btn--outline:hover { border-color: var(--ink); color: var(--ink); }
+/* Email / CV / Listen / Watch: same colors as the round social icons */
+.btn--primary,
+.btn--outline { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 .btn--tint { background: var(--accent-08); color: var(--accent-ink); }
 .btn--tint:hover { background: var(--accent-14); color: var(--accent-ink); }
@@ -44,15 +42,15 @@
 }
 [data-theme="dark"] #to-top { background: var(--surface); }
 
-/* dark mode: filled buttons (Email, Listen, Watch) match the CV outline style */
-[data-theme="dark"] .btn--primary {
-  background: transparent; color: var(--ink); border-color: var(--border);
-}
-/* hover: Email / CV / Listen / Watch match the round social icons */
+/* pill buttons follow the round icons in both themes */
 .btn--primary:hover,
 .btn--outline:hover {
   background: #000; border-color: #000; color: #fff;
   transform: translateY(-2px);
+}
+[data-theme="dark"] .btn--primary,
+[data-theme="dark"] .btn--outline {
+  background: transparent; border-color: var(--border); color: var(--muted);
 }
 [data-theme="dark"] .btn--primary:hover,
 [data-theme="dark"] .btn--outline:hover {

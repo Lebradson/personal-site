@@ -405,7 +405,8 @@
                 "title": "Project Overview",
                 "paragraphs": [
                   "To start our exploration, we examined some of today's popular electric bike services, with Lime and Capital Bikeshare standing out as prominent examples. These bikes are user-friendly, relatively lightweight, and still provide an opportunity for exercise, much like a traditional bike."
-                ]
+                ],
+                "image": "assets/img/website_pics/bike2.jpeg"
               },
               {
                 "title": "System Design & Component Selection",
@@ -419,6 +420,11 @@
                   "Battery: 4× 25V cells in series (100V total)",
                   "Battery management: charge/discharge monitoring, overcurrent protection",
                   "Safety: fuses, insulated connections, routine checks"
+                ],
+                "images": [
+                  { "src": "assets/img/website_pics/bike3.jpg", "caption": "Batteries used." },
+                  { "src": "assets/img/website_pics/bike4.jpg", "caption": "Motor wheel installed." },
+                  { "src": "assets/img/website_pics/bike5.jpg", "caption": "Battery management system used." }
                 ]
               },
               {
@@ -426,7 +432,8 @@
                 "paragraphs": [
                   "Once everything was wired up and working, the real challenge was keeping the bike's mobility intact. Four batteries added a lot of weight and took up more space than expected, and that threw off the bike's balance and handling. We looked at cutting down to fewer batteries or switching to a different type, but both options would have cost too much — financially or in performance — so we ruled them out.",
                   "Instead, we redistributed the batteries across the frame, which worked for three of the four — the fourth just didn't have anywhere to go without hurting the bike's balance. We ended up adding a bike rack, the kind used for carrying extra cargo, and mounted the last battery there. That gave us a secure spot for it without compromising the bike's stability or how it handled."
-                ]
+                ],
+                "image": "assets/img/website_pics/bike6.jpg"
               },
               {
                 "title": "Outcomes & Reflections",
@@ -449,21 +456,20 @@
             "demo": "",
             "writeup": ""
           },
-          "detail": "This project focused on practical organization and everyday efficiency. The idea was to build something that made personal routines simpler, easier to track, and more sustainable over time. It reflects my broader interest in designing tools that fit everyday life while solving recurring problems with elegant, accessible solutions.",
+          "detail": "A combined rack customized for college students. Storage is a huge issue for college students: the typical dorm size makes it hard to store clothes, merch, and other items. This rack is designed for quick organization while using a minimum amount of space. The current prototype is expected to measure 63 in H × 10.43 in W × 13.19 in D. Its weight depends on the material chosen.",
           "details": {
             "sections": [
               {
                 "title": "Problem Statement",
                 "paragraphs": [
-                  "Many people struggle with everyday organization—managing tasks, keeping track of important information, and maintaining consistent routines. Most existing tools feel cumbersome or require significant mental overhead to use consistently.",
-                  "This project aimed to design something simpler: a tool that fits naturally into existing routines and helps people stay organized without adding friction."
+                  "When I was in undergrad, my dorm didn't have enough storage space for my clothes, merch, and other items. I found myself constantly searching for a place to put things, which made it hard to stay organized. In particular, I ended up hanging a lot of clothes that were neither dirty nor clean. So I thought about designing a solution that would help me tell apart my clean, dirty, and 'in-between' clothes. I wanted to create a tool that would help me stay organized without adding extra steps to my routine.",
+                  "This project aimed to design something simpler: a tool that fits naturally into existing dorm rooms."
                 ]
               },
               {
                 "title": "Design Approach",
                 "paragraphs": [
-                  "The design prioritized **simplicity** and **consistency**. Rather than adding endless features, I focused on core functionality that people actually need.",
-                  "Key design principles included minimal cognitive load, visual clarity, and seamless integration into daily workflows."
+                  "The first level has four hanging rods for sweatshirts and T-shirts, and the second level has flower-like pointed shelves for hanging pants and jeans by their belt loops. The third level has a shelf for shoes and the fourth level has a shelf for miscellaneous items. The rack is designed to be compact and easy to use, with a focus on maximizing storage space while minimizing the footprint. The size is also intentionally limited, because the idea is to have a temporary organization solution for when you are in the middle of midterm exams or something similar."
                 ]
               },
               {
