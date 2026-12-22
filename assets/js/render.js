@@ -97,7 +97,7 @@ function renderResearch(d) {
 
 /* ── projects (replaces publications) ─────────── */
 function renderProjects(d) {
-  $("projects-note").innerHTML = md(d.professional?.engineering?.note || "");
+  $("projects-note").innerHTML = md(d.professional?.engineering?.intro || d.professional?.engineering?.note || "");
   const LINKS = [
     ["live",   "btn--primary"],
     ["repo",   "btn--tint"],

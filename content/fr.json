@@ -50,7 +50,7 @@
       { "label": "Howard University", "url": "https://www.howard.edu/" }
     ],
     "keywords": ["BIOINGÉNIERIE", "CAPTATION", "DESIGN CENTRÉ SUR L'HUMAIN"],
-    "actions": { "email": "hello@bradysouma.com", "cv": "assets/files/cv.pdf" },
+    "actions": { "email": "bradysouma007@gmail.com", "cv": "assets/files/resume_fa26.pdf" },
     "socials": [
       { "type": "github", "url": "https://github.com/Lebradson" },
       { "type": "linkedin", "url": "https://www.linkedin.com/in/brady-souma" },
@@ -212,7 +212,7 @@
     }
   },
   "contact": {
-    "email": "hello@bradysouma.com",
+    "email": "bradysouma007@gmail.com",
     "address": ["Atlanta, Géorgie", "États-Unis"],
     "blurbTitle": "Connectons-nous",
     "blurb": "Ouvert aux collaborations, aux conversations réfléchies et aux opportunités à l'intersection de l'ingénierie, de la santé et du design centré sur l'humain."
