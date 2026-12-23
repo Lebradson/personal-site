@@ -2,3 +2,6 @@
 Thumbs.db
 node_modules/
 *.log
+
+# full-size original of the contact background (the site uses brady-contact.jpg)
+assets/img/contact/brady.jpeg

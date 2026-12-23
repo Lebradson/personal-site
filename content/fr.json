@@ -41,7 +41,9 @@
     "producer": "Construire une mentalité de producteur",
     "debunking": "Démystification",
     "initiatives": "Initiatives que je produis",
-    "community": "Service communautaire"
+    "community": "Service communautaire",
+    "soon": "Bientôt disponible",
+    "coming": "Prévu en"
   },
   "hero": {
     "kicker": "BONJOUR, JE SUIS",
@@ -50,7 +52,7 @@
       { "label": "Howard University", "url": "https://www.howard.edu/" }
     ],
     "keywords": ["BIOINGÉNIERIE", "CAPTATION", "DESIGN CENTRÉ SUR L'HUMAIN"],
-    "actions": { "email": "bradysouma007@gmail.com", "cv": "assets/files/resume_fa26.pdf" },
+    "actions": { "email": "bradysouma007@gmail.com", "cv": "assets/files/Brady_Souma_Resume_ECE-4.pdf" },
     "socials": [
       { "type": "github", "url": "https://github.com/Lebradson" },
       { "type": "linkedin", "url": "https://www.linkedin.com/in/brady-souma" },
@@ -160,17 +162,17 @@
           "title": "Accès aux STEM et mentorat", "meta": "2023–2026",
           "body": "Encourager les étudiants à poursuivre des études d'ingénierie grâce à des points d'entrée concrets et abordables dans le travail technique et la recherche.",
           "imageCarousel": [
-            { "image": "assets/img/pics/stem-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." },
-            { "image": "assets/img/pics/stem-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." },
-            { "image": "assets/img/pics/stem-3.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." }
+            { "image": "assets/img/outreach/initiatives/stem-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." },
+            { "image": "assets/img/outreach/initiatives/stem-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." },
+            { "image": "assets/img/outreach/initiatives/stem-3.jpg", "caption": "Espace réservé — à remplacer par une photo d'une session Accès aux STEM et mentorat." }
           ]
         },
         {
           "title": "Innovation centrée sur l'étudiant", "meta": "2024–2026",
           "body": "Soutenir des projets qui placent l'expérience vécue, la praticité et la résolution de problèmes orientée service au centre.",
           "imageCarousel": [
-            { "image": "assets/img/pics/innovation-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'une activité Innovation centrée sur l'étudiant." },
-            { "image": "assets/img/pics/innovation-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'une activité Innovation centrée sur l'étudiant." }
+            { "image": "assets/img/outreach/initiatives/innovation-1.jpg", "caption": "Espace réservé — à remplacer par une photo d'une activité Innovation centrée sur l'étudiant." },
+            { "image": "assets/img/outreach/initiatives/innovation-2.jpg", "caption": "Espace réservé — à remplacer par une photo d'une activité Innovation centrée sur l'étudiant." }
           ]
         }
       ]
@@ -182,22 +184,22 @@
           "title": "Développement communautaire et bien-être holistique des jeunes", "meta": "Buffalo, NY · 2024–2026",
           "body": "Travailler avec des jeunes et des initiatives centrées sur la communauté afin de renforcer le bien-être, l'accès et les opportunités.",
           "imageCarousel": [
-            { "image": "assets/img/website_pics/img_0941-1.jpg" },
-            { "image": "assets/img/website_pics/img_0942-1.jpg" },
-            { "image": "assets/img/website_pics/img_0943-1.jpg" },
-            { "image": "assets/img/website_pics/img_0944.jpg" },
-            { "image": "assets/img/website_pics/img_1475.webp" },
-            { "image": "assets/img/website_pics/img_2113.jpeg" },
-            { "image": "assets/img/website_pics/img_2158.jpeg" },
-            { "image": "assets/img/website_pics/img_2218.jpeg" },
-            { "image": "assets/img/website_pics/img_2221.jpeg" },
-            { "image": "assets/img/website_pics/img_2495.jpeg" },
-            { "image": "assets/img/website_pics/img_3990.jpeg" },
-            { "image": "assets/img/website_pics/img_3992.jpg" },
-            { "image": "assets/img/website_pics/img_3995.jpg" },
-            { "image": "assets/img/website_pics/img_4314.jpg" },
-            { "image": "assets/img/website_pics/img_4322.jpg" },
-            { "image": "assets/img/website_pics/img_4420-1.jpg" }
+            { "image": "assets/img/outreach/community-wellness/img_0941-1.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_0942-1.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_0943-1.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_0944.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_1475.webp" },
+            { "image": "assets/img/outreach/community-wellness/img_2113.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2158.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2218.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2221.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2495.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_3990.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_3992.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_3995.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_4314.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_4322.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_4420-1.jpg" }
           ]
         },
         {

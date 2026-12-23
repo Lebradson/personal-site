@@ -21,11 +21,21 @@ const ICON = {
   github: `<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 00-1-2.6c3-.3 6-1.5 6-6.6a5 5 0 00-1.4-3.5 4.6 4.6 0 00-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 00-6 0C6 .4 4.5.8 4.5.8a4.6 4.6 0 00-.1 3.5A5 5 0 003 7.8c0 5 3 6.3 6 6.6a3.4 3.4 0 00-1 2.6V21"/>`,
   linkedin: `<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4V9h4v1a6 6 0 012-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>`,
   mic: `<path d="M12 3a3 3 0 013 3v6a3 3 0 11-6 0V6a3 3 0 013-3z"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/><path d="M8 21h8"/>`,
+  drop: `<path d="M12 2.7c-3.3 4-6 7.5-6 11a6 6 0 0012 0c0-3.5-2.7-7-6-11z"/>`,
   youtube: `<path d="M22 12c0-4.4-1-7-10-7S2 7.6 2 12s1 7 10 7 10-2.6 10-7z"/><path d="M10 9l5 3-5 3V9z"/>`,
 };
 
 const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name] || ""}</svg>`;
+
+/* "coming soon" label — JSON value true → "Coming soon", "2027" → "Coming 2027" */
+const soonText = (d, v) => (v === true ? d.ui.soon || "Coming soon" : `${d.ui.coming || "Coming"} ${v}`);
+const soonPill = (d, v) => `<span class="soon-pill">${esc(soonText(d, v))}</span>`;
+
+/* social icons: entries with an empty url are hidden until a link is added */
+const socialLinks = (list = []) => list.filter((s) => s.url).map((s) =>
+  `<a class="icon-btn" href="${esc(s.url)}" aria-label="${esc(s.type)}"
+      target="_blank" rel="noopener">${svg(s.type)}</a>`).join("");
 
 /* ── hero ─────────────────────────────────────── */
 function renderHero(d) {
@@ -34,9 +44,7 @@ function renderHero(d) {
     .map((a) => (a.url ? `<a href="${esc(a.url)}">${esc(a.label)}</a>` : esc(a.label)))
     .join(" · ");
   const kw = (h.keywords || []).map((k) => `<li>${esc(k)}</li>`).join("");
-  const socials = (h.socials || []).map((s) =>
-    `<a class="icon-btn" href="${esc(s.url)}" aria-label="${esc(s.type)}"
-        target="_blank" rel="noopener">${svg(s.type)}</a>`).join("");
+  const socials = socialLinks(h.socials);
 
   $("hero").innerHTML = `
     <div class="portrait-wrap">
@@ -106,7 +114,9 @@ function renderProjects(d) {
   ];
   $("projects-list").innerHTML = (d.professional?.engineering?.items || []).map((p, idx) => `
     <article class="card pcard">
-      ${p.thumb ? `<img class="pcard-thumb" src="${esc(p.thumb)}" alt="${esc(p.title)}">` : "<div></div>"}
+      ${p.comingSoon
+        ? `<div class="pcard-thumb pcard-placeholder">${svg("drop")}<span>${esc(soonText(d, p.comingSoon))}</span></div>`
+        : p.thumb ? `<img class="pcard-thumb" src="${esc(p.thumb)}" alt="${esc(p.title)}">` : "<div></div>"}
       <div class="pcard-main">
         <div class="badge-row">
           ${p.year ? `<span class="badge badge--accent">${esc(p.kind || "Project")} ${esc(p.year)}</span>` : ""}
@@ -122,7 +132,8 @@ function renderProjects(d) {
           ${LINKS.filter(([k]) => p.links?.[k]).map(([k, cls]) =>
             `<a class="btn ${cls} btn--sm" href="${esc(p.links[k])}"
                 target="_blank" rel="noopener">${svg("link")}${esc(d.ui[k])}</a>`).join("")}
-          ${p.details ? `<button class="btn btn--sm btn--tint open-modal" data-type="project" data-index="${idx}" aria-label="Read more">${svg("link")}Read More</button>` : ""}
+          ${p.comingSoon ? soonPill(d, p.comingSoon)
+            : p.details ? `<button class="btn btn--sm btn--tint open-modal" data-type="project" data-index="${idx}" aria-label="Read more">${svg("link")}Read More</button>` : ""}
         </div>
       </div>
     </article>`).join("");
@@ -212,74 +223,50 @@ function attachModalHandlers(d) {
 }
 
 /* ── creative (producer + debunking) ──────────── */
+/* Each section may set "comingSoon" ("2027" or true); an item can override it
+   with its own "comingSoon", or set "released": true to go live on its own. */
+function mediaCarousel(d, id, sec, kind) {
+  const items = sec?.carousel || [];
+  if (!items.length) return;
+  const isPod = kind === "podcast";
+  $(id).innerHTML = `
+    <div class="carousel-track">
+      ${items.map((it) => {
+        const soon = it.released ? null : (it.comingSoon ?? sec.comingSoon);
+        const meta = !soon && isPod ? [it.date, it.duration].filter(Boolean).join(" · ") : "";
+        const media = soon
+          ? `<div class="carousel-placeholder">${svg(isPod ? "mic" : "youtube")}
+               <span>${esc(soonText(d, soon))}</span></div>`
+          : `<img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy">
+             <div class="play-overlay">
+               <a class="play-btn" href="${esc(it.url)}" target="_blank" rel="noopener"
+                  aria-label="${isPod ? "Play episode" : "Play video"}">
+                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+               </a>
+             </div>`;
+        const action = soon ? soonPill(d, soon)
+          : `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="btn btn--sm btn--primary">
+               ${svg("link")}${isPod ? "Listen" : "Watch"}</a>`;
+        return `
+        <article class="carousel-item is-${isPod ? "podcast" : "video"}">
+          <div class="carousel-item-image">${media}</div>
+          <div class="carousel-item-content">
+            ${meta ? `<div class="carousel-item-meta">${esc(meta)}</div>` : ""}
+            <h3 class="carousel-item-title">${esc(it.title)}</h3>
+            <p class="carousel-item-description">${md(it.description)}</p>
+            <div class="carousel-item-actions">${action}</div>
+          </div>
+        </article>`;
+      }).join("")}
+    </div>
+    <button class="carousel-nav carousel-prev" aria-label="Previous">${svg("chevLeft")}</button>
+    <button class="carousel-nav carousel-next" aria-label="Next">${svg("chevRight")}</button>
+    <div class="carousel-dots"></div>`;
+}
+
 function renderCreative(d) {
-  // Producer carousel
-  const producerCarousel = d.creative?.producer?.carousel || [];
-  if (producerCarousel.length > 0) {
-    $("producer-carousel").innerHTML = `
-      <div class="carousel-track">
-        ${producerCarousel.map((ep, idx) => `
-          <article class="carousel-item is-podcast">
-            <div class="carousel-item-image">
-              <img src="${esc(ep.image)}" alt="${esc(ep.title)}" loading="lazy">
-              <div class="play-overlay">
-                <button class="play-btn" aria-label="Play episode" onclick="window.open('${esc(ep.url)}', '_blank')">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="carousel-item-content">
-              <div class="carousel-item-meta">${esc(ep.date)} · ${esc(ep.duration)}</div>
-              <h3 class="carousel-item-title">${esc(ep.title)}</h3>
-              <p class="carousel-item-description">${md(ep.description)}</p>
-              <div class="carousel-item-actions">
-                <a href="${esc(ep.url)}" target="_blank" rel="noopener" class="btn btn--sm btn--primary">
-                  ${svg("link")}Listen
-                </a>
-              </div>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-      <button class="carousel-nav carousel-prev" aria-label="Previous">${svg("chevLeft")}</button>
-      <button class="carousel-nav carousel-next" aria-label="Next">${svg("chevRight")}</button>
-      <div class="carousel-dots"></div>
-    `;
-  }
-  
-  // Debunking carousel
-  const debunkingCarousel = d.creative?.debunking?.carousel || [];
-  if (debunkingCarousel.length > 0) {
-    $("debunking-carousel").innerHTML = `
-      <div class="carousel-track">
-        ${debunkingCarousel.map((vid, idx) => `
-          <article class="carousel-item is-video">
-            <div class="carousel-item-image">
-              <img src="${esc(vid.image)}" alt="${esc(vid.title)}" loading="lazy">
-              <div class="play-overlay">
-                <button class="play-btn" aria-label="Play video" onclick="window.open('${esc(vid.url)}', '_blank')">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="carousel-item-content">
-              <h3 class="carousel-item-title">${esc(vid.title)}</h3>
-              <p class="carousel-item-description">${md(vid.description)}</p>
-              <div class="carousel-item-actions">
-                <a href="${esc(vid.url)}" target="_blank" rel="noopener" class="btn btn--sm btn--primary">
-                  ${svg("link")}Watch
-                </a>
-              </div>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-      <button class="carousel-nav carousel-prev" aria-label="Previous">${svg("chevLeft")}</button>
-      <button class="carousel-nav carousel-next" aria-label="Next">${svg("chevRight")}</button>
-      <div class="carousel-dots"></div>
-    `;
-  }
-  
+  mediaCarousel(d, "producer-carousel", d.creative?.producer, "podcast");
+  mediaCarousel(d, "debunking-carousel", d.creative?.debunking, "video");
 }
 
 /* ── outreach (initiatives + community) ──────── */
@@ -337,9 +324,7 @@ function renderContact(d) {
       <p>${md(c.blurb)}</p>
     </div>`;
 
-  const socials = (d.hero.socials || []).map((s) =>
-    `<a class="icon-btn" href="${esc(s.url)}" aria-label="${esc(s.type)}"
-        target="_blank" rel="noopener">${svg(s.type)}</a>`).join("");
+  const socials = socialLinks(d.hero.socials);
 
   $("footer").innerHTML = `
     <div class="socials">${socials}</div>

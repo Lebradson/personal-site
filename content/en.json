@@ -5,8 +5,8 @@
     "monogram": "BS",
     "role": "Bioengineering + Electrical Engineering",
 
-    "portrait": "assets/img/website_pics/profilepic.png",
-    "lastUpdated": "August 2026"
+    "portrait": "assets/img/profile/profilepic.png",
+    "lastUpdated": "December 2026"
   },
   "nav": {
     "about": "About",
@@ -41,7 +41,9 @@
     "producer": "Building a Producer Mindset Podcast",
     "debunking": "Debunking",
     "initiatives": "Initiatives I Produce",
-    "community": "Community Service"
+    "community": "Community Service",
+    "soon": "Coming soon",
+    "coming": "Coming"
   },
   "hero": {
     "kicker": "Salut, I am",
@@ -59,11 +61,11 @@
     ]
   },
   "about": {
-    "thesis": "I help {build systems} that bring medical technology at {home}.",
+    "thesis": "I help {build systems} that bring medical technology to {home}.",
     "paragraphs": [
-      "**I am a graduate student in bioengineering and electrical engineering at Georgia Tech, with a foundation in electrical engineering and computer science from Howard University. I am interested in the intersection of medicine, sensing, and human-centered engineering. Particularly, how we can use all three to create system and tools that enable us to listen to our bodies more carefully.**",
+      "**I am a graduate student in bioengineering and electrical engineering at Georgia Tech, with a foundation in electrical engineering and computer science from Howard University. I am interested in the intersection of medicine, sensing, and human-centered engineering, and in particular how we can use all three to create systems and tools that help us listen to our bodies more carefully.**",
       "Originally from Cameroon, I moved to the United States to pursue higher education and now work on technologies that improve everyday life through practical, accessible engineering. My work spans acoustics, wearables, human-computer interaction, and medical device design.",
-      "I have collaborated with teams across academia and industry, including **Apple, Meta, Truist**, and research groups at **Howard University** and **Purdue University** and now **Georgia Institute of Technology**. I am especially motivated by projects that translate technical research into real-world solutions that expand affordable access to healthcare."
+      "I have collaborated with teams across academia and industry, including **Apple, Meta, Truist**, and research groups at **Howard University**, **Purdue University**, and now **Georgia Tech**. I am especially motivated by projects that translate technical research into real-world solutions that expand affordable access to healthcare."
     ],
     "footnote": "I graduated from Howard University in May 2025 and am pursuing a thesis master's at Georgia Tech in bioengineering and electrical engineering."
   },
@@ -76,55 +78,10 @@
       "intro": "The research section highlights some of the class-based and academic research experiences I participated in during my academic career in both undergraduate and graduate school. I intentionally steered them towards sensing and embedded system design to build experience in the wearable space.",
       "items": [
         {
-          "category": "SENSING",
-          "tagline": "DEVICE-LEVEL HUMAN INSIGHT",
-          "title": "Irregular Pulse Sensing Device",
-          "img": "assets/img/website_pics/machinel.png",
-          "body": "This project involved designing and fabricating a wearable device that could accurately monitor heart rate and detect irregularities in real time.",
-          "tags": [{ "label": "Howard University", "tone": "ink" }, { "label": "Health Sensing" }],
-          "details": {
-            "sections": [
-              {
-                "title": "Project Overview",
-                "paragraphs": [
-                  "This project focused on designing an in-house device capable of noninvasively detecting irregular heartbeats using a pulse transducer. The goal was to create a system that could monitor pulse rate in real time and provide meaningful feedback to users.",
-                  "We chose a pulse transducer because it is more accessible and affordable than PPG (photoplethysmography) technology, and it provided a meaningful practical learning opportunity."
-                ]
-              
-              },
-              {
-                "title": "System Architecture",
-                "paragraphs": [
-                  "The core of the system was a **Raspberry Pi 3 (RP3)** connected to an Analog-to-Digital Converter (ADC). This setup captured analog voltage signals from the pulse transducer and converted them to digital data for processing.",
-                  "The signal processing pipeline included noise filtering, peak detection, and feature extraction to distinguish normal from abnormal pulse patterns."
-                ],
-                "image": "assets/img/website_pics/pulse.png"
-              },
-              {
-                "title": "Signal Processing & Classification",
-                "paragraphs": [
-                  "Our algorithm evolved through several iterations. We started with simple text-based visualizations, then transitioned to Python's matplotlib for clearer plotting and analysis.",
-                  "A major challenge was distinguishing secondary heartbeat peaks from primary ones. We developed criteria based on **wavelength** (secondary peaks have shorter wavelengths) and **amplitude** (primary peaks fall within defined ranges).",
-                  "We added noise filtering and a 'ratio of change' metric to improve reliability. Testing on data from over 20 participants showed the algorithm could reliably identify individual pulses and classify waveforms as healthy or unhealthy."
-                ],
-                "images": ["assets/img/website_pics/pulse2.jpg", "assets/img/website_pics/pulse1.jpg"]
-              },
-              {
-                "title": "Machine Learning Integration",
-                "paragraphs": [
-                  "After obtaining reliable waveforms, we integrated a neural network to optimize classification. The model was trained on verified waveforms and could classify new inputs with high accuracy.",
-                  "Our next steps involve comparing this approach with existing technologies and optimizing the model for faster and more reliable results in real-world settings."
-                ],
-                "image": "assets/img/website_pics/machinel.png"
-              }
-            ]
-          }
-        },
-        {
           "category": "MONITORING",
           "tagline": "Muscle Fatigue",
           "title": "Monitoring Muscle Fatigue Using Bioimpedance",
-          "img": "assets/img/website_pics/bioz.png",
+          "img": "assets/img/research/bioimpedance-v1/bioz.png",
           "body": "This project focused on designing a system that could capture impedance changes from the lower leg using mostly off-the-shelf electronic components instead of an integrated analog front end.",
           "tags": [{ "label": "Analog Circuits", "tone": "ink" }],
           "details": {
@@ -154,7 +111,7 @@
                   "Fully analog signal chain (no dedicated bioimpedance ASIC) to keep the system low-power and built from affordable, available parts",
                   "Architecture designed with an eye toward a future flexible PCB / wearable form factor"
                 ],
-                "image": "assets/img/website_pics/system.png"
+                "image": "assets/img/research/bioimpedance-v1/system.png"
               },
               {
                 "title": "Signal generation",
@@ -163,7 +120,7 @@
                   "An **AD9833 DDS**, controlled by an Arduino Nano, generates a 100 kHz sine wave. An op-amp buffer isolates the DDS from the Howland network's relatively low, reactive input impedance. The Howland current source converts the buffered sine wave into a constant excitation current using Iload ≈ Gm·Vp, where Gm = R2 / (R1·Rs).",
                   "With R1 = R3 = 10 kΩ, R2 = R4 = 1 kΩ, Rs ≈ 500 Ω, a 1 Vpp input yields roughly 100 µA of excitation current — a safe level for tissue."
                 ],
-                "image": "assets/img/website_pics/signalgeneration.png"
+                "image": "assets/img/research/bioimpedance-v1/signalgeneration.png"
               },
               {
                 "title": "Electrode ring and switching",
@@ -171,14 +128,14 @@
                   "The ring uses 32 gel electrodes with a 4-deck, 8-position rotary switch mapping the four analog front-end rails (I+, I-, V+, V-) to one tetrapolar electrode quartet at a time. Rotating through positions sweeps the measurement direction around the muscle's circumference.",
                   "Safety resistors and TVS diodes sit between the Howland output and the electrodes to limit fault currents. In practice, we tested on known RC loads instead of human subjects, since we hadn't built in the isolation needed for safe human testing."
                 ],
-                "image": "assets/img/website_pics/switchmatrix.png"
+                "image": "assets/img/research/bioimpedance-v1/switchmatrix.png"
               },
               {
                 "title": "I/Q reference path",
                 "paragraphs": [
                   "Getting phase information requires a 90°-shifted copy of the excitation signal. We built this with two **TL071** op-amp stages (R = 1.6 kΩ, C = 1.0 nF, tuned for ~100.8 kHz), followed by **TLV3501** comparators to square up the 0° and 90° references for use as multiplier reference signals."
                 ],
-                "image": "assets/img/website_pics/iq.png"
+                "image": "assets/img/research/bioimpedance-v1/iq.png"
               },
               {
                 "title": "Signal processing",
@@ -187,19 +144,19 @@
                   "Multiplying a cosine against a reference square wave produces a DC term (proportional to magnitude/phase) plus an AC term that a 1 kΩ + 10 µF low-pass filter removes. The result feeds an **ADS1115** ADC (±4.096 V, ~125 µV per LSB), read over I2C by the Arduino Nano and streamed to a PC."
                 ]
                 ,
-                "image": "assets/img/website_pics/signalacq.png"
+                "image": "assets/img/research/bioimpedance-v1/signalacq.png"
               },
               {
                 "title": "Power and ground",
                 "paragraphs": [
                   "A 5V USB power bank supplies the system. Digital and analog rails are kept separate; an **MC34063** DC-DC converter inverts the 5V rail to generate a negative analog supply, and a JFET regulator drops 5V to an isolated 3.3V rail for the ADC."
                 ],
-                "image": "assets/img/website_pics/power.png"
+                "image": "assets/img/research/bioimpedance-v1/power.png"
               },
               {
                 "title": "Simplifying to a working prototype",
                 "paragraphs": [
-                  "The full design above — with true lock-in I/Q demodulation, DDS signal generation, and the rotary electrode ring — didn't all make it into the final build. Component delivery windows forced two big substitutions:"
+                  "The full design above — with true lock-in I/Q demodulation, DDS signal generation, and the rotary electrode ring — didn't all make it into the final build. Component delivery windows forced a few big changes:"
                 ],
                 "list": [
                   "The DDS was swapped for a benchtop function generator (same 100 kHz sine, same workflow)",
@@ -212,7 +169,7 @@
                 "paragraphs": [
                   "The prototype lived across five breadboards: power/ground, signal generation + Howland source, full-wave rectifier + LPF, and the signal processing chain (INA + amp + ADC + Nano), with a middle breadboard acting as star-ground rails to cut down transient noise."
                 ],
-                "image": "assets/img/website_pics/finalsys.png"
+                "image": "assets/img/research/bioimpedance-v1/finalsys.png"
               },
               {
                 "title": "Results",
@@ -220,7 +177,7 @@
                   "Sweeping input amplitude against known RC loads produced a generally monotonic, roughly linear transfer curve up to about 200 mVpp, with a small dead zone near zero from rectifier diode conduction thresholds and some compression at higher amplitudes (likely bandwidth limits in the rectifier op-amps at 100 kHz).",
                   "Noise floor in the active region stayed under 2 ADC counts (~12 mV), with a 2.3% coefficient of variation — solid short-term stability for a breadboard build. With calibration, |Z| ≈ kz·Vdc, so relative impedance magnitude could be tracked over time and, eventually, across multiple ring orientations to form a directional fatigue index."
                 ],
-                "image": "assets/img/website_pics/results.png"
+                "image": "assets/img/research/bioimpedance-v1/results.png"
               },
               {
                 "title": "What we'd change",
@@ -237,8 +194,8 @@
           "category": "WEARABLES",
           "tagline": "Muscle Damage · Version 2",
           "title": "Wearable Bioimpedance Device (Version 2)",
-          "img": "assets/img/website_pics/version2_bioz.png",
-          "body": "A follow-up to my muscle fatigue project: a custom PCB built around the AD5940 analog front end and an nRF52832 that measures complex impedance in a wearable form factor and streams it over Bluetooth Low Energy.",
+          "img": "assets/img/research/bioimpedance-v2/version2_bioz.png",
+          "body": "A follow-up to my muscle fatigue project: a custom PCB built around the AD5941 analog front end and an nRF52832 that measures complex impedance in a wearable form factor and streams it over Bluetooth Low Energy.",
           "tags": [{ "label": "PCB Design", "tone": "ink" }, { "label": "BLE" }, { "label": "Embedded Firmware" }],
           "details": {
             "sections": [
@@ -246,19 +203,20 @@
                 "title": "From breadboards to a wearable PCB",
                 "paragraphs": [
                   "Version 1 showed that the measurement idea worked, but it took five breadboards, a benchtop function generator, and a USB cable to a PC. For Version 2 I set out to shrink the whole system into a single custom PCB small enough to wear on the leg, and to measure full complex impedance (magnitude *and* phase) instead of magnitude alone.",
-                  "I built the new design around two chips: the **Analog Devices AD5940**, an integrated analog front end made for bioimpedance and electrochemical measurements, and a **Nordic nRF52832** Bluetooth Low Energy SoC, which runs the device and streams data wirelessly to a laptop.",
+                  "I built the new design around two chips: the **Analog Devices AD5941**, an integrated analog front end made for bioimpedance and electrochemical measurements, and a **Nordic nRF52832** Bluetooth Low Energy SoC, which runs the device and streams data wirelessly to a laptop.",
                   "This version is an essential part of my MS thesis work at Georgia Tech, which investigates whether muscle impedance measured during dynamic exercise can reliably track muscle damage. My main target is the hamstrings, one of the most commonly injured muscle groups in sprinting and field sports such as soccer."
                 ]
               },
               {
-                "title": "Why the AD5940",
+                "title": "Why the AD5941",
                 "paragraphs": [
-                  "Most of the discrete Version 1 signal chain now sits inside one chip. The AD5940 has an on-chip waveform generator and excitation amplifier, which replace the DDS and Howland current source. It also has a programmable switch matrix for routing the electrodes, a high-speed transimpedance amplifier, and a 16-bit ADC.",
+                  "I chose the **AD5941** over its better-known sibling, the AD5940. The two share the same impedance measurement core, but the AD5940 only comes in a wafer-level chip-scale package (WLCSP): a tiny grid of solder balls under the chip that is hard to solder and inspect without specialized equipment. The AD5941 comes in an LFCSP package with pads around its edge, which is much easier to assemble, inspect, and rework by hand.",
+                  "Most of the discrete Version 1 signal chain now sits inside one chip. The AD5941 has an on-chip waveform generator and excitation amplifier, which replace the DDS and Howland current source. It also has a programmable switch matrix for routing the electrodes, a high-speed transimpedance amplifier, and a 16-bit ADC.",
                   "The most important feature is its **hardware DFT engine**. It computes the real and imaginary parts of the measured signal on-chip, which is exactly the I/Q demodulation that Version 1 had to drop because of part delays. Each measurement now gives both resistance and reactance. Measured across several frequencies, those values help distinguish changes in the fluid outside the cells from changes in the cells and their membranes.",
-                  "The AD5940 supports 4-wire (tetrapolar) measurements, so the Version 1 electrode approach carries over: one pair of electrodes drives current through the muscle and a separate pair senses the voltage, which reduces the influence of electrode contact. The current firmware sweeps 40 log-spaced frequencies from 800 Hz to 180 kHz. The excitation path is designed to keep current within IEC 60601-1 patient-current limits."
+                  "The AD5941 supports 4-wire (tetrapolar) measurements, so the Version 1 electrode approach carries over: one pair of electrodes drives current through the muscle and a separate pair senses the voltage, which reduces the influence of electrode contact. The current firmware sweeps 40 log-spaced frequencies from 800 Hz to 180 kHz. The excitation path is designed to keep current within IEC 60601-1 patient-current limits."
                 ],
-                "image": "assets/img/website_pics/ad5940_schem.png",
-                "caption": "AD5940 4-wire bioimpedance measurement path (block diagram adapted from the Analog Devices datasheet): excitation buffer, high-speed TIA, ADC, and hardware DFT.",
+                "image": "assets/img/research/bioimpedance-v2/ad5940_schem.png",
+                "caption": "AD5941 4-wire bioimpedance measurement path (block diagram adapted from the shared Analog Devices AD5940/AD5941 datasheet): excitation buffer, high-speed TIA, ADC, and hardware DFT.",
                 "list": [
                   "Waveform generator + excitation amplifier → replaces AD9833 DDS + Howland source",
                   "Programmable switch matrix → routes the drive and return electrodes in firmware",
@@ -271,30 +229,30 @@
               {
                 "title": "PCB design",
                 "paragraphs": [
-                  "I designed the board in Altium as a 4-layer, 35 × 25 mm PCB. The layout keeps the AD5940's analog section away from the nRF52832's radio. The board has a solid ground plane, short sense traces, and careful decoupling around the analog front end's reference and supply pins.",
+                  "I designed the board in Altium as a 4-layer, 35 × 25 mm PCB. The layout keeps the AD5941's analog section away from the nRF52832's radio. The board has a solid ground plane, short sense traces, and careful decoupling around the analog front end's reference and supply pins.",
                   "The two chips talk over SPI, and the RF section follows Nordic's reference layout, with a chip antenna and a ground keep-out zone under it.",
                   "Power comes from a 3.7 V LiPo battery through an onboard charger and a low-noise LDO. The electrode interface is designed around series current-limiting resistors and DC-blocking capacitors, which limit fault current and keep DC away from the skin."
                 ],
                 "images": [
-                  { "src": "assets/img/website_pics/v23dv.png", "caption": "3D render of the board: AD5940 (top left), nRF52832 (center), electrode FFC connector (top), USB-C charging circuit (right), and chip antenna (bottom left)." },
-                  { "src": "assets/img/website_pics/v2_schem.png", "caption": "PCB layout (top copper layer), with the analog front end kept apart from the radio and a ground keep-out under the antenna." }
+                  { "src": "assets/img/research/bioimpedance-v2/v23dv.png", "caption": "3D render of the board: AD5941 (top left), nRF52832 (center), electrode FFC connector (top), USB-C charging circuit (right), and chip antenna (bottom left)." },
+                  { "src": "assets/img/research/bioimpedance-v2/v2_schem.png", "caption": "PCB layout (top copper layer), with the analog front end kept apart from the radio and a ground keep-out under the antenna." }
                 ],
                 "list": [
                   "MCU / radio: Nordic nRF52832 (BLE 5)",
-                  "Analog front end: Analog Devices AD5940",
+                  "Analog front end: Analog Devices AD5941",
                   "Interface: SPI",
                   "Power: LiPo battery, charger IC, low-noise LDO",
                   "Electrode interface: FFC connector and flex cable",
                   "Board: 4 layers, 35 × 25 mm"
                 ],
-                "image": "assets/img/website_pics/v2schem_overview.png",
+                "image": "assets/img/research/bioimpedance-v2/v2schem_overview.png",
                 "caption": "Top-level schematic in Altium: power, MCU, and bioimpedance sheets, linked by the supply rails and the SPI and control lines."
 
               },
               {
                 "title": "Firmware and BLE streaming",
                 "paragraphs": [
-                  "The firmware is written in C with Nordic's nRF5 SDK. My first version used the AD5940's sequencer and FIFO, but the data coming back was not usable. I replaced it with a polled measurement routine that controls each step directly: set the frequency, let the signal settle, measure the current, measure the voltage, and compute the impedance.",
+                  "The firmware is written in C with Nordic's nRF5 SDK. My first version used the AD5941's sequencer and FIFO, but the data coming back was not usable. I replaced it with a polled measurement routine that controls each step directly: set the frequency, let the signal settle, measure the current, measure the voltage, and compute the impedance.",
                   "The MCU converts the real and imaginary values into calibrated impedance magnitude and phase using a reference resistor (RCAL) measurement. It then sends the results through a custom GATT service as BLE notifications, and a Python notebook on a laptop receives and logs them for analysis.",
                   "I also profiled the firmware to find out where the time was going. A full 40-point sweep takes about 0.94 seconds of measurement time, and the largest delay was the timer wait between points rather than the measurement itself."
                 ]
@@ -302,11 +260,11 @@
               {
                 "title": "Bring-up and results",
                 "paragraphs": [
-                  "Bring-up took some detective work. At first the nRF52832 could not talk to the AD5940, and I traced the problem to the debug logging pins clashing with the SPI pins. A second board failed for a different reason: the AD5940 was not responding until I reflowed its solder joints. Reading the chip's ID register was my go-to check throughout.",
+                  "Bring-up took some detective work. At first the nRF52832 could not talk to the AD5941, and I traced the problem to the debug logging pins clashing with the SPI pins. A second board failed for a different reason: the AD5941 was not responding until I reflowed its solder joints. Reading the chip's ID register was my go-to check throughout.",
                   "I then validated two boards on four known resistors from 99.1 to 298 Ω, across all 40 frequencies. Mean magnitude error stayed within 2%, the two boards agreed to within about 0.1 Ω, and the coefficient of variation was roughly 0.06–0.2%. Version 1 measured 2.3% on its own test loads. I also tested both boards on a resistor-capacitor network to exercise the phase measurement.",
                   "Next came the first on-body recordings on the biceps, with the arm flat and flexed. They showed that posture alone can shift the measurement substantially, so the device needs to know how the limb is positioned and whether it is moving."
                 ],
-                "image": "assets/img/website_pics/sampledata_v2.png",
+                "image": "assets/img/research/bioimpedance-v2/sampledata_v2.png",
                 "caption": "Example recording at 180 kHz over about 60 seconds: impedance magnitude and phase (left), resistance and reactance (right)."
               },
               {
@@ -323,7 +281,7 @@
           "category": "WEARABLES",
           "tagline": "Muscle Damage · Version 3",
           "title": "Wearable Bioimpedance Device (Version 3)",
-          "img": "assets/img/website_pics/bioz.png",
+          "img": "assets/img/research/bioimpedance-v1/bioz.png",
           "body": "The third generation of my wearable: a single custom board that combines muscle impedance with EMG, motion, and temperature sensing, so each impedance reading can be interpreted in the context of what the muscle was doing.",
           "tags": [{ "label": "Multi-Sensor Design", "tone": "ink" }, { "label": "EMG + IMU" }, { "label": "PCB Design" }],
           "details": {
@@ -351,7 +309,7 @@
               {
                 "title": "PCB design",
                 "paragraphs": [
-                  "I designed the 4-layer board in Altium around the nRF52832, which let me build on the firmware I had already developed for Version 2. The impedance front end moved from the AD5940 to the AD5941, a close relative in a package that is easier to solder and rework.",
+                  "I designed the 4-layer board in Altium around the nRF52832, which let me build on the firmware I had already developed for Version 2. The impedance front end stays on the AD5941 from Version 2, for the same reason: its LFCSP package is far easier to solder and rework than the AD5940's WLCSP.",
                   "Fitting everything together meant planning how the sensors share one microcontroller. The impedance front end and the microSD card use separate SPI buses, the motion and temperature sensors share an I2C bus, and the EMG signal goes straight into the microcontroller's own ADC.",
                   "Two separate low-noise regulators power the board. One supplies the sensitive analog circuits, and the other supplies the radio and digital parts, which draw current in bursts."
                 ],
@@ -381,6 +339,51 @@
               }
             ]
           }
+        },
+        {
+          "category": "SENSING",
+          "tagline": "Device-Level Human Insight",
+          "title": "Irregular Pulse Sensing Device",
+          "img": "assets/img/research/pulse-sensing/machinel.png",
+          "body": "This project involved designing and fabricating a wearable device that could accurately monitor heart rate and detect irregularities in real time.",
+          "tags": [{ "label": "Howard University", "tone": "ink" }, { "label": "Health Sensing" }],
+          "details": {
+            "sections": [
+              {
+                "title": "Project Overview",
+                "paragraphs": [
+                  "This project focused on designing an in-house device capable of noninvasively detecting irregular heartbeats using a pulse transducer. The goal was to create a system that could monitor pulse rate in real time and provide meaningful feedback to users.",
+                  "We chose a pulse transducer because it is more accessible and affordable than PPG (photoplethysmography) technology, and it provided a meaningful practical learning opportunity."
+                ]
+              
+              },
+              {
+                "title": "System Architecture",
+                "paragraphs": [
+                  "The core of the system was a **Raspberry Pi 3 (RP3)** connected to an Analog-to-Digital Converter (ADC). This setup captured analog voltage signals from the pulse transducer and converted them to digital data for processing.",
+                  "The signal processing pipeline included noise filtering, peak detection, and feature extraction to distinguish normal from abnormal pulse patterns."
+                ],
+                "image": "assets/img/research/pulse-sensing/pulse.png"
+              },
+              {
+                "title": "Signal Processing & Classification",
+                "paragraphs": [
+                  "Our algorithm evolved through several iterations. We started with simple text-based visualizations, then transitioned to Python's matplotlib for clearer plotting and analysis.",
+                  "A major challenge was distinguishing secondary heartbeat peaks from primary ones. We developed criteria based on **wavelength** (secondary peaks have shorter wavelengths) and **amplitude** (primary peaks fall within defined ranges).",
+                  "We added noise filtering and a 'ratio of change' metric to improve reliability. Testing on data from over 20 participants showed the algorithm could reliably identify individual pulses and classify waveforms as healthy or unhealthy."
+                ],
+                "images": ["assets/img/research/pulse-sensing/pulse2.jpg", "assets/img/research/pulse-sensing/pulse1.jpg"]
+              },
+              {
+                "title": "Machine Learning Integration",
+                "paragraphs": [
+                  "After obtaining reliable waveforms, we integrated a neural network to optimize classification. The model was trained on verified waveforms and could classify new inputs with high accuracy.",
+                  "Our next steps involve comparing this approach with existing technologies and optimizing the model for faster and more reliable results in real-world settings."
+                ],
+                "image": "assets/img/research/pulse-sensing/machinel.png"
+              }
+            ]
+          }
         }
       ]
     },
@@ -391,8 +394,7 @@
           "kind": "Project",
           "year": "2023",
           "title": "Making It Electric",
-          "thumb": "assets/img/website_pics/bike1.jpeg",
-          "note": "Founded as part of the Independent Engineering Initiative.",
+          "thumb": "assets/img/projects/making-it-electric/bike1.jpeg",
           "role": "Independent Engineering Initiative · founding project",
           "links": {
             "live": "",
@@ -404,9 +406,10 @@
               {
                 "title": "Project Overview",
                 "paragraphs": [
+                  "The goal of this first project was simple: take an ordinary bike and make it electric, while keeping it light and practical enough to ride every day.",
                   "To start our exploration, we examined some of today's popular electric bike services, with Lime and Capital Bikeshare standing out as prominent examples. These bikes are user-friendly, relatively lightweight, and still provide an opportunity for exercise, much like a traditional bike."
                 ],
-                "image": "assets/img/website_pics/bike2.jpeg"
+                "image": "assets/img/projects/making-it-electric/bike2.jpeg"
               },
               {
                 "title": "System Design & Component Selection",
@@ -422,9 +425,9 @@
                   "Safety: fuses, insulated connections, routine checks"
                 ],
                 "images": [
-                  { "src": "assets/img/website_pics/bike3.jpg", "caption": "Batteries used." },
-                  { "src": "assets/img/website_pics/bike4.jpg", "caption": "Motor wheel installed." },
-                  { "src": "assets/img/website_pics/bike5.jpg", "caption": "Battery management system used." }
+                  { "src": "assets/img/projects/making-it-electric/bike3.jpg", "caption": "Batteries used." },
+                  { "src": "assets/img/projects/making-it-electric/bike4.jpg", "caption": "Motor wheel installed." },
+                  { "src": "assets/img/projects/making-it-electric/bike5.jpg", "caption": "Battery management system used." }
                 ]
               },
               {
@@ -433,7 +436,7 @@
                   "Once everything was wired up and working, the real challenge was keeping the bike's mobility intact. Four batteries added a lot of weight and took up more space than expected, and that threw off the bike's balance and handling. We looked at cutting down to fewer batteries or switching to a different type, but both options would have cost too much — financially or in performance — so we ruled them out.",
                   "Instead, we redistributed the batteries across the frame, which worked for three of the four — the fourth just didn't have anywhere to go without hurting the bike's balance. We ended up adding a bike rack, the kind used for carrying extra cargo, and mounted the last battery there. That gave us a secure spot for it without compromising the bike's stability or how it handled."
                 ],
-                "image": "assets/img/website_pics/bike6.jpg"
+                "image": "assets/img/projects/making-it-electric/bike6.jpg"
               },
               {
                 "title": "Outcomes & Reflections",
@@ -449,7 +452,7 @@
           "kind": "Project",
           "year": "2024",
           "title": "Keep It Always Organized",
-          "thumb": "assets/img/website_pics/rack.png",
+          "thumb": "assets/img/projects/keep-it-organized/rack.png",
           "role": "Personal project · problem solving and design",
           "links": {
             "live": "",
@@ -470,20 +473,21 @@
                 "title": "Design Approach",
                 "paragraphs": [
                   "The first level has four hanging rods for sweatshirts and T-shirts, and the second level has flower-like pointed shelves for hanging pants and jeans by their belt loops. The third level has a shelf for shoes and the fourth level has a shelf for miscellaneous items. The rack is designed to be compact and easy to use, with a focus on maximizing storage space while minimizing the footprint. The size is also intentionally limited, because the idea is to have a temporary organization solution for when you are in the middle of midterm exams or something similar."
+                ], 
+                "image": "assets/img/projects/keep-it-organized/hanger.jpeg"
+              },
+              {
+                "title": "Prototype & Next Steps",
+                "paragraphs": [
+                  "I modeled the rack in 3D to work out its proportions and how the four levels stack within a small footprint. The current design is about 63 in tall, 10.43 in wide, and 13.19 in deep, narrow enough to fit into the tight spaces of a typical dorm room.",
+                  "The material is still open. The final weight, cost, and sturdiness depend on whether the rack is built from metal, wood, or plastic, so choosing the material is the next step before building a physical prototype."
                 ]
               },
               {
-                "title": "Implementation",
+                "title": "Lessons So Far",
                 "paragraphs": [
-                  "The project involved rapid prototyping, user testing with people from different backgrounds, and iterative refinement based on feedback.",
-                  "I tested multiple approaches to organization systems and interface layouts to find what resonated most with users."
-                ]
-              },
-              {
-                "title": "Outcomes & Lessons",
-                "paragraphs": [
-                  "This project reinforced the importance of starting with user research rather than assumptions. The simplest solutions often come from deeply understanding what people actually need.",
-                  "It also highlighted how small design choices—spacing, typography, feedback mechanisms—have outsized impact on whether tools actually get used consistently."
+                  "This project taught me to design around a constraint I lived with every day: limited space. Starting from my own routine, especially the clothes that were neither clean nor dirty, made the requirements concrete and kept the design focused on what actually needed solving.",
+                  "It also showed me that a good design fits the space and habits of the people using it, rather than adding features for their own sake."
                 ]
               }
             ]
@@ -491,17 +495,18 @@
         },
         {
           "kind": "Project",
-          "year": "2024",
-          "status": "shipped",
+          "year": "2027",
+          "status": "wip",
+          "comingSoon": true,
           "title": "Buzz to Stay Hydrated",
-          "thumb": "assets/img/projects/three.jpg",
+          "thumb": "assets/img/projects/buzz-to-stay-hydrated/buzz.jpg",
           "role": "Personal project · ideation and implementation",
           "links": {
             "live": "",
             "demo": "",
             "writeup": ""
           },
-          "detail": "Buzz to Stay Hydrated was built around a simple but meaningful idea: improve daily health habits by making hydration more visible, consistent, and motivating. The project blends engineering problem solving with lifestyle design and speaks to the kind of systems I enjoy creating—practical, helpful, and grounded in real human needs.",
+          "detail": "Building a bracelet that vibrates whenever I'm too far from my water bottle.",
           "details": {
             "sections": [
               {
@@ -543,6 +548,7 @@
   },
   "creative": {
     "producer": {
+      "comingSoon": "2027",
       "intro": "I am building a creative practice around storytelling, reflection, and making technical ideas more accessible to broader audiences.",
       "items": [
         { "title": "Producer Mindset", "meta": "2026", "body": "A reflective series on making with intention, understanding audience needs, and turning technical work into clear narratives." },
@@ -556,7 +562,7 @@
           "duration": "28 min",
           "spotifyId": "episode1",
           "url": "https://anchor.fm/your-podcast-link",
-          "image": "assets/img/podcast/ep1.jpg"
+          "image": "assets/img/creative/podcast/ep1.jpg"
         },
         {
           "title": "Episode 2: Translating Technical Ideas",
@@ -565,7 +571,7 @@
           "duration": "35 min",
           "spotifyId": "episode2",
           "url": "https://anchor.fm/your-podcast-link",
-          "image": "assets/img/podcast/ep2.jpg"
+          "image": "assets/img/creative/podcast/ep2.jpg"
         },
         {
           "title": "Episode 3: Building in Public",
@@ -574,11 +580,12 @@
           "duration": "31 min",
           "spotifyId": "episode3",
           "url": "https://anchor.fm/your-podcast-link",
-          "image": "assets/img/podcast/ep3.jpg"
+          "image": "assets/img/creative/podcast/ep3.jpg"
         }
       ]
     },
     "debunking": {
+      "comingSoon": "2027",
       "intro": "I enjoy simplifying complex ideas and challenging misconceptions so people can better understand the systems around them.",
       "items": [
         { "title": "Why Good Engineering Is Not Just Good Code", "meta": "2025", "body": "A short breakdown of the difference between technical capability and user-centered design." },
@@ -590,21 +597,21 @@
           "description": "Code quality matters, but great engineering is about systems, people, and real-world impact. Let's break down the difference.",
           "youtubeId": "dQw4w9WgXcQ",
           "url": "https://youtube.com/watch?v=dQw4w9WgXcQ",
-          "image": "assets/img/video/thumb1.jpg"
+          "image": "assets/img/creative/debunking/thumb1.jpg"
         },
         {
           "title": "What People Get Wrong About Medical Devices",
           "description": "Medical devices aren't just about sensors and electronics. They're about clinical workflows, patient safety, and real human needs.",
           "youtubeId": "jNQXAC9IVRw",
           "url": "https://youtube.com/watch?v=jNQXAC9IVRw",
-          "image": "assets/img/video/thumb2.jpg"
+          "image": "assets/img/creative/debunking/thumb2.jpg"
         },
         {
           "title": "Design Thinking in Practice",
           "description": "How design thinking becomes a practical tool for solving problems across engineering, business, and community work.",
           "youtubeId": "aqUk3UQzfWc",
           "url": "https://youtube.com/watch?v=aqUk3UQzfWc",
-          "image": "assets/img/video/thumb3.jpg"
+          "image": "assets/img/creative/debunking/thumb3.jpg"
         }
       ]
     }
@@ -617,17 +624,17 @@
           "title": "STEM Access & Mentorship", "meta": "2023–2026",
           "body": "Encouraging students to pursue engineering by creating practical, approachable entry points into technical work and research.",
           "imageCarousel": [
-            { "image": "assets/img/pics/stem-1.jpg", "caption": "Placeholder — replace with a photo from a STEM Access & Mentorship session." },
-            { "image": "assets/img/pics/stem-2.jpg", "caption": "Placeholder — replace with a photo from a STEM Access & Mentorship session." },
-            { "image": "assets/img/pics/stem-3.jpg", "caption": "Placeholder — replace with a photo from a STEM Access & Mentorship session." }
+            { "image": "assets/img/outreach/initiatives/stem-1.jpg", "caption": "Placeholder — replace with a photo from a STEM Access & Mentorship session." },
+            { "image": "assets/img/outreach/initiatives/stem-2.jpg", "caption": "Placeholder — replace with a photo from a STEM Access & Mentorship session." },
+            { "image": "assets/img/outreach/initiatives/stem-3.jpg", "caption": "Placeholder — replace with a photo from a STEM Access & Mentorship session." }
           ]
         },
         {
           "title": "Student-Centered Innovation", "meta": "2024–2026",
           "body": "Supporting projects that center lived experience, practicality, and service-oriented problem solving.",
           "imageCarousel": [
-            { "image": "assets/img/pics/innovation-1.jpg", "caption": "Placeholder — replace with a photo from a Student-Centered Innovation activity." },
-            { "image": "assets/img/pics/innovation-2.jpg", "caption": "Placeholder — replace with a photo from a Student-Centered Innovation activity." }
+            { "image": "assets/img/outreach/initiatives/innovation-1.jpg", "caption": "Placeholder — replace with a photo from a Student-Centered Innovation activity." },
+            { "image": "assets/img/outreach/initiatives/innovation-2.jpg", "caption": "Placeholder — replace with a photo from a Student-Centered Innovation activity." }
           ]
         }
       ]
@@ -639,30 +646,32 @@
           "title": "Community Development & Youth Holistic Wellness", "meta": "Buffalo, NY · 2024–2026",
           "body": "Working with youth and community-centered initiatives focused on wellness, access, and opportunity.",
           "imageCarousel": [
-            { "image": "assets/img/website_pics/img_0941-1.jpg" },
-            { "image": "assets/img/website_pics/img_0942-1.jpg" },
-            { "image": "assets/img/website_pics/img_0943-1.jpg" },
-            { "image": "assets/img/website_pics/img_0944.jpg" },
-            { "image": "assets/img/website_pics/img_1475.webp" },
-            { "image": "assets/img/website_pics/img_2113.jpeg" },
-            { "image": "assets/img/website_pics/img_2158.jpeg" },
-            { "image": "assets/img/website_pics/img_2218.jpeg" },
-            { "image": "assets/img/website_pics/img_2221.jpeg" },
-            { "image": "assets/img/website_pics/img_2495.jpeg" },
-            { "image": "assets/img/website_pics/img_3990.jpeg" },
-            { "image": "assets/img/website_pics/img_3992.jpg" },
-            { "image": "assets/img/website_pics/img_3995.jpg" },
-            { "image": "assets/img/website_pics/img_4314.jpg" },
-            { "image": "assets/img/website_pics/img_4322.jpg" },
-            { "image": "assets/img/website_pics/img_4420-1.jpg" }
+            { "image": "assets/img/outreach/community-wellness/img_0941-1.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_0942-1.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_0943-1.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_0944.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_1475.webp" },
+            { "image": "assets/img/outreach/community-wellness/img_2113.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2158.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2218.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2221.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_2495.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_3990.jpeg" },
+            { "image": "assets/img/outreach/community-wellness/img_3992.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_3995.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_4314.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_4322.jpg" },
+            { "image": "assets/img/outreach/community-wellness/img_4420-1.jpg" }
           ]
         },
         {
           "title": "Ambassador & Student Advocate", "meta": "Thurgood Marshall College Fund · 2023–2026",
           "body": "Supporting students through advocacy, networking, and programs designed around access and leadership development.",
           "imageCarousel": [
-            { "image": "assets/img/pics/ambassador-1.jpg", "caption": "Placeholder — replace with a photo from an Ambassador & Student Advocate event." },
-            { "image": "assets/img/pics/ambassador-2.jpg", "caption": "Placeholder — replace with a photo from an Ambassador & Student Advocate event." }
+            { "image": "assets/img/outreach/tmcf/tmcf1.jpeg" },
+            { "image": "assets/img/outreach/tmcf/tmcf2.jpeg" },
+            { "image": "assets/img/outreach/tmcf/tmcf3.jpeg" },
+            { "image": "assets/img/outreach/tmcf/tmcf4.jpeg" }
           ]
         }
       ]

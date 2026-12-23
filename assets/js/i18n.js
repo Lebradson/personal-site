@@ -1,7 +1,9 @@
-export const LANGS = ["en", "fr"];
+/* French is hidden for now: add "fr" back here and remove `hidden` from #lang-btn in index.html */
+export const LANGS = ["en"];
 
 export function getLang() {
-  return localStorage.getItem("lang") || "en";
+  const saved = localStorage.getItem("lang");
+  return LANGS.includes(saved) ? saved : "en";
 }
 
 export async function loadContent(lang) {

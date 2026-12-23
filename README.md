@@ -1,35 +1,128 @@
-# Personal Site
+# bradysouma.com
 
-A single-page personal/portfolio site. Static HTML, CSS, and vanilla ES modules —
-**no build step, no npm, no framework.** All content lives in JSON; the HTML holds
-only layout shells and JavaScript renders the sections. To update the site you edit
-`content/en.json`, not the markup.
+My personal site, live at **https://bradysouma.com**.
 
-Sections: Hero · About + News · Research · Projects · Teaching & Service · Contact
+It is a single page built from plain HTML, CSS, and JavaScript modules: **no build
+step, no npm, no framework.** All the text, images, and links live in
+`content/en.json`. The HTML only holds empty layout shells, and JavaScript fills
+them in from the JSON. To change what the site says, edit `content/en.json`, not
+the HTML.
 
-Features: light/dark theme with persistence, EN/ZH language toggle, scroll progress
-bar, scrollspy nav, expandable cards, back-to-top, print stylesheet.
+**Sections:** Hero · About + Life Updates · Professional (Research, Engineering
+Projects) · Creative (Podcast, Debunking) · Outreach (Community Service) · Contact
+
+**Features:** light and dark themes (remembered per visitor), collapsible sections,
+"Read More" pop-ups with images and captions, rotating photo and media carousels,
+"coming soon" switches for unfinished content, scroll progress bar, active-section
+highlighting in the nav, and a back-to-top button.
 
 ---
 
 ## Quick start
 
-```bash
-# 1. install the Live Server extension when VS Code prompts you
-# 2. right-click index.html in the sidebar -> "Open with Live Server"
-```
+The site must be served over HTTP. Opening `index.html` directly (a `file://` URL)
+shows "Content failed to load", because browsers block loading local JSON that way.
 
-Or serve it from the terminal:
+In VS Code: install the **Live Server** extension when prompted, then right-click
+`index.html` → **Open with Live Server**.
+
+Or from the terminal, in the project folder:
 
 ```bash
 python3 -m http.server 5501
 # then open http://localhost:5501
 ```
 
-> **You must serve the folder over HTTP.** Opening `index.html` directly as a
-> `file://` URL will show a "Content failed to load" message, because browsers
-> block `fetch()` of local JSON under the file protocol. This is the single most
-> common thing to trip over when reopening the project after a break.
+---
+
+## Hidden content and how to bring it back
+
+Some finished-but-not-ready content is switched off rather than deleted. The text,
+images, and links all stay in the files so you can keep editing them, and each item
+comes back by changing one or two lines.
+
+| What is hidden | Where the switch is | How to turn it back on |
+|---|---|---|
+| Buzz to Stay Hydrated: "Read More" write-up and photo | `content/en.json` → that project's `"comingSoon": true` | Delete the line |
+| Podcast episodes (Creative → Producer Mindset) | `content/en.json` → `creative.producer.comingSoon` | Delete the line, or release episodes one at a time |
+| Debunking videos (Creative → Debunking) | `content/en.json` → `creative.debunking.comingSoon` | Delete the line, or release videos one at a time |
+| Podcast (mic) social icon | `content/en.json` → `hero.socials`, the `mic` entry has an empty `url` | Fill in the URL |
+| French version and FR button | `assets/js/i18n.js` (`LANGS`) and `index.html` (`hidden` on `#lang-btn`) | Change both, see below |
+| "Initiatives I Produce" subsection (Outreach) | Commented out in `index.html` and `assets/js/render.js` | Uncomment both, see below |
+
+### Buzz to Stay Hydrated
+
+The card shows an "In progress" badge, a "Coming soon" image tile, and a
+"Coming soon" label in place of the "Read More" button. The full write-up is still
+under `details` in `en.json`.
+
+To publish it:
+
+1. Delete `"comingSoon": true,` from the project.
+2. Point `"thumb"` at a real photo. `assets/img/projects/buzz-to-stay-hydrated/buzz.jpg` does not exist
+   yet, and the card would show a broken image without one.
+3. Optionally change `"status": "wip"` to `"shipped"`, or delete it to remove the badge.
+4. Review the write-up first. Parts of it, such as the adaptive reminders and
+   learning algorithms, describe an earlier idea and may not match the bracelet.
+
+`"comingSoon"` works on any engineering project. Use `true` for "Coming soon" or a
+year such as `"2027"` for "Coming 2027".
+
+### Podcast episodes and Debunking videos
+
+Each section has `"comingSoon": "2027"`. While it is set, the carousels still rotate
+through every title and description, but each item shows a placeholder tile and a
+"Coming 2027" label. The play button, the Listen or Watch button, and the
+date and duration are hidden.
+
+- **Release everything in a section:** delete its `"comingSoon"` line.
+- **Release one item at a time:** leave the section's `"comingSoon"` in place and
+  add `"released": true` to that episode or video.
+
+Before releasing any item, give it real values for:
+
+- `"image"`: the cover art or thumbnail. None of the current files exist
+  (`assets/img/creative/podcast/ep1.jpg` and so on).
+- `"url"`: the episode or video link. **The current links are placeholders.**
+  The podcast links point to `anchor.fm/your-podcast-link`, and the first Debunking
+  video links to a Rick Astley music video (`dQw4w9WgXcQ`).
+- `"date"` and `"duration"` (podcast only): shown above the title once released.
+
+### Social icons
+
+Any entry in `hero.socials` with an empty `"url"` is hidden, both in the hero and in
+the footer. The podcast (mic) icon is hidden this way. Fill in its URL and it
+appears.
+
+### French version
+
+The FR button is hidden, and every visitor gets English, including people who chose
+French before. `content/fr.json` is untouched, but it is out of date: it has older
+projects and About text, no podcast or video carousels, and several missing images.
+Update it before turning it back on.
+
+To turn it back on:
+
+1. `assets/js/i18n.js`: change `export const LANGS = ["en"];` to
+   `export const LANGS = ["en", "fr"];`
+2. `index.html`: remove `hidden` from
+   `<button class="icon-btn lang-btn" id="lang-btn" ... hidden>FR</button>`.
+
+### "Initiatives I Produce" (Outreach)
+
+This subsection was hidden before the other items and is switched off in code
+rather than in JSON. Its text is in `outreach.initiatives` in `en.json`, but its
+photos are placeholders that do not exist (`assets/img/outreach/initiatives/stem-1.jpg` and so on),
+and each one has a visible "Placeholder — replace with a photo…" caption.
+
+To turn it back on:
+
+1. Replace the `imageCarousel` entries with real photos, and delete or rewrite the
+   placeholder captions.
+2. `index.html`: remove the `<!--` and `-->` around the "Initiatives I Produce"
+   `subsection` block in the Outreach section.
+3. `assets/js/render.js`: in `renderOutreach()`, remove the `//` from the line that
+   fills `initiatives-list`.
 
 ---
 
@@ -37,262 +130,300 @@ python3 -m http.server 5501
 
 ```
 personal-site/
-├─ index.html                 layout shells only — rarely edited
-├─ .nojekyll                  stops GitHub Pages from running Jekyll
+├─ index.html              layout shells and page metadata; rarely edited
+├─ CNAME                   custom domain for GitHub Pages (bradysouma.com)
+├─ .nojekyll               stops GitHub Pages from running Jekyll
 ├─ content/
-│  ├─ en.json                 ← YOUR CONTENT LIVES HERE
-│  ├─ zh.json                 same shape, translated strings
-│  └─ schema.json             optional: enables JSON autocomplete in VS Code
+│  ├─ en.json              ← ALL SITE CONTENT LIVES HERE
+│  ├─ fr.json              French version (hidden for now, out of date)
+│  ├─ zh.json              empty, unused
+│  └─ schema.json          empty, unused
 ├─ assets/
 │  ├─ css/
-│  │  ├─ tokens.css           colors, fonts, spacing, radii  ← style changes here
-│  │  ├─ base.css             reset, typography, focus rings, print
-│  │  ├─ components.css       buttons, cards, badges, tags, marks, expanders
-│  │  └─ sections.css         per-section layout + responsive breakpoints
+│  │  ├─ tokens.css        colors, fonts, spacing, radii (most style changes go here)
+│  │  ├─ base.css          reset, typography, section layout, print styles
+│  │  ├─ components.css    buttons, icons, cards, badges, tags, "coming soon" label, pop-up
+│  │  ├─ sections.css      hero, about, research and project cards, outreach, contact
+│  │  └─ carousel.css      podcast, video, and photo carousels
 │  ├─ js/
-│  │  ├─ main.js              boot: load JSON, render, init UI
-│  │  ├─ render.js            one function per section
-│  │  ├─ theme.js             light/dark toggle + localStorage
-│  │  ├─ i18n.js              language toggle + static string filling
-│  │  └─ ui.js                progress bar, scrollspy, back-to-top, expanders
-│  ├─ img/
-│  │  ├─ portrait.jpg         square, ~600x600
-│  │  ├─ research/            16:10 images
-│  │  └─ projects/            4:3 thumbnails
-│  ├─ svg/
-│  │  ├─ watermark.svg        faint line-art background
-│  │  └─ favicon.svg
-│  └─ files/cv.pdf
-└─ .vscode/
-   ├─ settings.json           format-on-save, Live Server port, JSON schema
-   └─ extensions.json         recommends Live Server + Prettier
+│  │  ├─ main.js           startup: load JSON, render, start the UI
+│  │  ├─ render.js         builds each section from the JSON
+│  │  ├─ carousel.js       carousel rotation, arrows, dots
+│  │  ├─ theme.js          light/dark toggle
+│  │  ├─ i18n.js           language loading (English only for now)
+│  │  └─ ui.js             progress bar, nav highlighting, back-to-top, collapsible sections
+│  ├─ img/                 images, one folder per part of the site (see Images)
+│  ├─ files/               resume PDF(s)
+│  └─ svg/                 favicon and watermark
+└─ .vscode/                editor settings (format on save, Live Server port)
 ```
 
 ---
 
-## Editing content
+## Editing content (`content/en.json`)
 
-Everything is in `content/en.json`. Open it, overwrite the placeholders, save,
-and the browser reloads.
+Save the file and the browser reloads (with Live Server). Image paths are relative
+to the project root, for example `assets/img/projects/making-it-electric/bike1.jpeg`.
 
-### Adding a project
+### Text formatting
 
-Paste a new object into the `projects` array and drop a 4:3 thumbnail into
-`assets/img/projects/`:
+Most text fields support a small formatting syntax:
+
+| Write | Shows as |
+|---|---|
+| `**text**` | **bold** |
+| `*text*` | *italic* |
+| `==text==` | highlighted |
+| `[label](url)` | link |
+
+In `about.thesis` only, `{word}` makes that word bold, for example
+`"I help {build systems} that bring medical technology to {home}."`
+
+Everything else is shown as plain text, so characters like `<` and `&` are safe.
+
+### Hero, About, and Life Updates
+
+- `meta`: your name, role line, portrait, and the "Last updated" date in the footer.
+  **Update `lastUpdated` when you make changes.**
+- `hero`: the greeting (`kicker`), schools (`affiliation`), keywords, the Email and
+  CV buttons (`actions`), and the social icons (`socials`). The CV opens in a new tab.
+  A social icon with an empty `url` is hidden.
+- `about`: the headline (`thesis`), `paragraphs`, and the small `footnote`.
+- `news`: Life Updates, newest first: `{ "date": "Sep 2026", "text": "..." }`
+
+### Research projects (`professional.research.items`)
+
+Cards appear in the order they are listed. Research images are shown whole,
+without cropping, which suits diagrams.
 
 ```json
 {
-  "kind": "Tool",
-  "year": "2026",
-  "status": "wip",
-  "title": "Project Title",
-  "thumb": "assets/img/projects/three.jpg",
-  "note": "Optional inline note with an info icon.",
-  "stack": ["Python", "WebGL"],
-  "role": "Solo project · design and implementation",
-  "links": {
-    "live": "https://example.com",
-    "repo": "https://github.com/you/repo",
-    "demo": "",
-    "writeup": ""
-  },
-  "detail": "Long-form detail, hidden behind the chevron until expanded."
+  "category": "WEARABLES",
+  "tagline": "Muscle Damage · Version 2",
+  "title": "Project title",
+  "img": "assets/img/research/my-project/example.png",
+  "body": "One or two sentences shown on the card.",
+  "tags": [{ "label": "PCB Design", "tone": "ink" }, { "label": "BLE" }],
+  "details": { "sections": [ ... ] }
 }
 ```
 
-**Every optional field degrades gracefully.** Omit `status`, `note`, `thumb`, or
-`detail`, or leave any of the four `links` empty, and the renderer skips it — no
-empty pills, no dead buttons. This is deliberate, so half-filled records look
-finished while you build the site up over time.
+`"tone": "ink"` gives a tag a filled background. Without it the tag is outlined.
 
-`status` accepts `"wip"` or `"shipped"`; the label text comes from `ui.wip` /
-`ui.shipped`, so rename or add states there.
+### Engineering projects (`professional.engineering`)
 
-### Adding a news item
-
-Newest first:
+`intro` is the paragraph under the "Engineering Projects" heading. Each item in
+`items` is one card. Engineering photos are cropped to fill their slot.
 
 ```json
-{ "date": "Sep 2026", "text": "Something worth noting." }
+{
+  "kind": "Project",
+  "year": "2024",
+  "status": "wip",
+  "comingSoon": true,
+  "title": "Project title",
+  "thumb": "assets/img/projects/my-project/example.jpg",
+  "note": "Optional line with an info icon.",
+  "role": "Personal project · design and implementation",
+  "stack": ["Python", "C"],
+  "links": { "live": "", "repo": "", "demo": "", "writeup": "" },
+  "detail": "Summary shown on the card.",
+  "details": { "sections": [ ... ] }
+}
 ```
 
-### Text mini-syntax
+- Every field except `title` is optional. Anything left out or empty is skipped,
+  so there are no blank labels or dead buttons.
+- `status`: `"wip"` shows "In progress", `"shipped"` shows "Shipped". The label text
+  comes from `ui.wip` and `ui.shipped`.
+- `comingSoon`: see [Hidden content](#hidden-content-and-how-to-bring-it-back).
+- `links`: any link you fill in becomes a button.
 
-Most string fields are passed through a tiny Markdown-ish parser:
+### "Read More" pop-ups (`details.sections`)
 
-| Write            | Renders                     |
-|------------------|-----------------------------|
-| `**text**`       | **bold**                    |
-| `*text*`         | *italic*                    |
-| `==text==`       | red highlighter mark        |
-| `[label](url)`   | link                        |
+Research and engineering projects with a `details` object get a "Read More" button.
+Each section in `sections` can have:
 
-Additionally, `{word}` works in `about.thesis` only, producing the outlined red
-chip around a verb — e.g. `"I build systems that {sense} and {intervene}."`
+```json
+{
+  "title": "PCB design",
+  "paragraphs": ["First paragraph.", "Second paragraph."],
+  "image": "assets/img/research/my-project/board.png",
+  "caption": "Caption for the single image above.",
+  "images": [
+    "assets/img/research/my-project/no-caption.png",
+    { "src": "assets/img/research/my-project/top.png", "caption": "Top of the board" }
+  ],
+  "list": ["Bullet one", "Bullet two"]
+}
+```
 
-All other input is HTML-escaped, so `<` and `&` in your text are safe.
+Within a section, things always appear in this order, whatever their order in
+the JSON: title, paragraphs, `image`, `images`, then `list`. Captions are optional
+and support the text formatting above.
+
+### Creative (`creative.producer`, `creative.debunking`)
+
+Each section's `carousel` is the list of rotating podcast episodes or videos:
+`title`, `description`, `url`, `image`, plus `date` and `duration` for podcast
+episodes. Both sections are currently set to "Coming 2027" (see
+[Hidden content](#hidden-content-and-how-to-bring-it-back)).
+
+The `intro` and `items` fields in these sections are not shown anywhere on the page.
+
+### Outreach (`outreach.community.items`)
+
+Each card has `title`, `meta` (shown on the right, for example place and years),
+`body`, and an `imageCarousel` of photos:
+`{ "image": "...", "caption": "optional", "alt": "optional" }`.
+The photos rotate automatically every 6 seconds.
+
+### Contact (`contact`)
+
+`email`, `address` (one line per entry), and the "Let's Connect" box
+(`blurbTitle`, `blurb`).
+
+The background photo is set in `assets/css/sections.css` (search for
+`brady-contact.jpg`). To change it, swap in a new image, ideally a resized copy
+around 2000 px wide (see [Images](#images)). The two percentages in the
+`linear-gradient` control how faded the photo looks.
+
+---
+
+## Images
+
+Images are grouped by where they appear on the site:
+
+```
+assets/img/
+├─ profile/                       hero portrait (also the link-preview image)
+├─ research/
+│  ├─ bioimpedance-v1/            Monitoring Muscle Fatigue (Version 1) — card image, also used by Version 3
+│  ├─ bioimpedance-v2/            Wearable Bioimpedance Device (Version 2)
+│  └─ pulse-sensing/              Irregular Pulse Sensing Device
+├─ projects/
+│  ├─ making-it-electric/         Making It Electric
+│  ├─ keep-it-organized/          Keep It Always Organized
+│  └─ buzz-to-stay-hydrated/      (create when ready) Buzz to Stay Hydrated → buzz.jpg
+├─ creative/
+│  ├─ podcast/                    (create when ready) episode art → ep1.jpg, ep2.jpg, ep3.jpg
+│  └─ debunking/                  (create when ready) video thumbnails → thumb1.jpg …
+├─ outreach/
+│  ├─ community-wellness/         Community Development & Youth Holistic Wellness
+│  ├─ tmcf/                       Ambassador & Student Advocate (TMCF)
+│  └─ initiatives/                (create when ready) Initiatives I Produce → stem-1.jpg …
+├─ contact/                       Contact background (brady-contact.jpg) and its full-size original
+└─ unused/                        images not shown anywhere on the site
+```
+
+- Put a new image in the folder for the section it belongs to. For a new project,
+  make a new subfolder named after it.
+- Folders marked "create when ready" don't exist yet. The JSON already points to
+  those file names, so a matching image appears as soon as you add it and turn the
+  item on.
+- Some section folders also hold alternate shots that aren't on the site right now
+  (for example `pulse3.png` or `rack.jpe`).
+- **File names must match exactly, including the extension.** `bike2.jpg` and
+  `bike2.jpeg` are different files, and the live site is case-sensitive.
+- Keep photos small. A phone photo can be 4 MB or more, which slows the page.
+  On a Mac, this makes a web-sized copy:
+
+  ```bash
+  sips -Z 2000 -s format jpeg -s formatOptions 72 big-photo.jpeg --out small-photo.jpg
+  ```
 
 ---
 
 ## Changing the look
 
-Almost every visual change is one line in `assets/css/tokens.css`.
+Colors, fonts, and spacing are set in `assets/css/tokens.css`. The palette is
+monochrome, with a muted gold (`--amber`) used only for status labels such as
+"In progress" and "Coming soon".
 
-The palette is **red / white / black**, and it follows one rule:
-**black carries structure, red is punctuation.** Section rules, headings, and body
-text are near-black. Red is reserved for the nav active state, buttons, highlighter
-marks, News dates, the portrait ring, and the progress bar. Swap `--accent` and all
-of those change together.
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--bg` | `#FFFFFF` | `#0C0C0C` | page background |
+| `--bg-alt` | `#C7C5C2` | `#171716` | contact band |
+| `--surface` | `#E7E4E1` | `#121212` | cards |
+| `--ink` | `#101010` | `#F5F3F1` | headings, filled buttons and icons |
+| `--text` | `#1A1A1A` | `#E7E1DB` | body text |
+| `--muted` | `#5E5A55` | `#B0AAA5` | secondary text, icons in dark mode |
+| `--faint` | `#8B857F` | `#8B857F` | de-emphasized text |
+| `--amber` | `#7A6A46` | `#D6C3A1` | "In progress" and "Coming soon" labels |
 
-| Token          | Light     | Dark      | Used for                          |
-|----------------|-----------|-----------|-----------------------------------|
-| `--bg`         | `#FFFFFF` | `#0B0B0C` | page background                   |
-| `--bg-alt`     | `#F4F4F5` | `#141416` | contact band                      |
-| `--surface`    | `#FFFFFF` | `#17171A` | cards                             |
-| `--ink`        | `#0A0A0A` | `#FAFAFA` | headings, structural rules        |
-| `--text`       | `#18181B` | `#E8E8ED` | body copy                         |
-| `--muted`      | `#6B6B70` | `#9B9BA1` | secondary text                    |
-| `--faint`      | `#A1A1A6` | `#6B6B70` | de-emphasized text                |
-| `--accent`     | `#C8102E` | `#FF4D4D` | buttons, links, active nav        |
-| `--accent-ink` | `#8E0B20` | `#FF8080` | accent text on tinted backgrounds |
+The Email and CV buttons, the round social icons, and the Listen and Watch buttons
+all share one style: filled black in light mode, outlined gray in dark mode, with
+the same hover lift. Those styles are at the top of `assets/css/components.css`.
 
-> **Don't collapse the two reds into one.** `#C8102E` scores ~6.3:1 on white
-> (passes WCAG AA) but only ~3.6:1 on near-black, which is why dark mode lifts to
-> `#FF4D4D`. If you change the accent, check both themes.
-
-Fonts are system stacks — `--serif` (Georgia) for display, `--sans` (system UI) for
-body. No network requests, no layout shift. To use a webfont, add the `<link>` in
-`index.html` and change the token.
+Fonts are system fonts (SF Pro on Apple devices), so nothing is downloaded.
 
 ---
 
-## Structural changes
+## Publishing changes
 
-### Adding a section
+The site is hosted on **GitHub Pages** from the `main` branch of
+`github.com/Lebradson/personal-site`, using the custom domain in `CNAME`.
 
-Three coordinated edits:
+1. **Check that the JSON is valid.** A broken `en.json` takes down every section of
+   the live site:
 
-1. **`index.html`** — add the shell and a nav link:
-   ```html
-   <li><a href="#writing" data-i18n="nav.writing">Writing</a></li>
-
-   <section class="section" id="writing">
-     <div class="section-head"><h2 data-i18n="head.writing">Writing</h2></div>
-     <div id="writing-list"></div>
-   </section>
+   ```bash
+   python3 -c "import json; json.load(open('content/en.json')); print('valid')"
    ```
-2. **`render.js`** — write `renderWriting(d)` and call it from `renderAll()`.
-3. **Both JSON files** — add `nav.writing`, `head.writing`, and a `writing` array.
 
-Scrollspy needs no changes: it derives its targets from the nav's `href` values
-rather than a hardcoded list.
+2. Commit and push:
 
-### Removing the language toggle
+   ```bash
+   git add -A
+   git commit -m "Describe the change"
+   git pull --rebase
+   git push
+   ```
 
-Delete `#lang-btn` from `index.html`, remove the `initLangToggle(paint)` line from
-`main.js`, and delete `content/zh.json`. Everything else keeps working.
+   `git pull --rebase` picks up anything changed on GitHub first, such as the
+   `CNAME` file. To make rebase the default for every pull, run
+   `git config --global pull.rebase true` once.
 
-### Renaming a section
-
-Change the `id` in `index.html`, the matching nav `href`, and the element IDs the
-renderer targets in `render.js`.
-
----
-
-## How often you'll touch each file
-
-| File                    | Frequency                             |
-|-------------------------|---------------------------------------|
-| `content/en.json`       | Constantly — this is the content      |
-| `assets/img/`           | When adding a project or thread       |
-| `assets/css/tokens.css` | Occasionally — color and type         |
-| `assets/css/sections.css` | Rarely — layout                     |
-| `index.html`            | Almost never — adding/removing sections |
-| `assets/js/render.js`   | Only when adding a new field type     |
-
----
-
-## Deploying
-
-Static folder, so any host works.
-
-### GitHub Pages
-
-```bash
-git init
-git add -A
-git commit -m "Initial site"
-git branch -M main
-git remote add origin https://github.com/YOU/YOU.github.io.git
-git push -u origin main
-```
-
-A repo named `YOU.github.io` publishes at `https://YOU.github.io`. The `.nojekyll`
-file prevents Jekyll from processing the build. For a project repo instead, enable
-Pages in Settings and expect a `/repo-name/` path prefix.
-
-### Netlify / Cloudflare Pages
-
-Both accept a drag-and-dropped folder. No build command, publish directory `/`.
-
-Before going live: replace the `og:` meta tags and `<title>` in `index.html`, add a
-real `favicon.svg`, and confirm `assets/files/cv.pdf` is the version you want public.
+3. The live site updates within a minute or two. Browsers may keep the old version
+   for up to 10 minutes; press **Cmd + Shift + R** or use a private window to see
+   the new one.
 
 ---
 
 ## Troubleshooting
 
-| Symptom | Cause and fix |
+| Problem | Cause and fix |
 |---|---|
-| "Content failed to load" | Opened via `file://`. Serve it — Live Server or `python3 -m http.server`. |
-| Blank page, console `SyntaxError` in JSON | Trailing comma or unescaped quote in `en.json`. VS Code underlines it. |
-| Nav underline switches too early/late | Tune `rootMargin: "-45% 0px -50% 0px"` in `ui.js` → `initScrollSpy()`. |
-| Nav background is opaque, not blurred | Browser lacks `color-mix()`. The `@supports not` fallback is working as intended. |
-| Theme flashes wrong color on load | The inline script in `<head>` must stay in `<head>`, before the stylesheets render. |
-| Card won't expand | The `detail` / `body` field is empty, so no chevron renders. |
-| Images don't appear | Paths in JSON are relative to project root, e.g. `assets/img/projects/one.jpg`. |
+| "Content failed to load" | Either the page was opened as a `file://` URL (serve it instead, see Quick start), or `en.json` has an error. The message underneath says which. Run the JSON check above. |
+| Broken image | The path in the JSON doesn't match the file name exactly. Check the extension (`.jpg` / `.jpeg` / `.png`) and capitalization. |
+| A "Read More" button is missing | The item has no `details`, or it has `"comingSoon"` set. |
+| Change isn't showing on the live site | Wait a couple of minutes, then hard refresh (Cmd + Shift + R). Run `git status` to confirm the change was pushed. |
+| Push rejected ("divergent branches") | GitHub has a commit you don't have yet. Run `git pull --rebase`, then `git push`. |
 
 ---
 
+## Housekeeping
 
-## Accessibility notes
+Files in the repository that can be cleaned up:
 
-Kept working, worth not breaking: `:focus-visible` rings on all interactive
-elements, `aria-current` on the active nav link, `aria-expanded` on expanders,
-`aria-label` on every icon-only button, alt text driven from JSON rather than
-hardcoded, and a `prefers-reduced-motion` block that collapses all transitions and
-disables smooth scrolling.
-
-If you add interactive elements, match those patterns — particularly `aria-label` on
-anything icon-only, since a bare `<button>` with an SVG inside announces as nothing
-to a screen reader.
-
----
-
-## Conventions
-
-- Two-space indentation, enforced by Prettier on save.
-- CSS custom properties for anything appearing more than once; no hardcoded hex
-  values outside `tokens.css`.
-- BEM-ish class names: `.pcard`, `.pcard-main`, `.pcard-thumb`.
-- ES modules with named exports; one concern per file.
-- All user-facing strings live in JSON, never in JS or HTML — this is what keeps
-  the language toggle working.
+- `assets/js/{main.js,render.js,theme.js,i18n.` is a stray empty file created by
+  a mistyped command. It is safe to delete.
+- `assets/files/resume_fa26.pdf` is an older resume that is no longer linked
+  anywhere, but it is still publicly reachable at its URL. Delete it if you don't
+  want it online.
+- `content/zh.json` and `content/schema.json` are empty and unused.
+- `assets/img/unused/` holds images that aren't shown anywhere: old screenshots,
+  `tapeout.png`, `arm.png`, and others. Delete any you don't need.
+- `assets/img/contact/brady.jpeg` is the 4 MB original of the contact background.
+  The site only loads the smaller `brady-contact.jpg`, so the original doesn't need
+  to be committed.
 
 ---
 
-## Known constraints
+## Accessibility
 
-- `color-mix()` in the nav background is recent CSS. An `@supports not` fallback
-  drops to an opaque background on older browsers.
-- On viewports under 48rem the nav links hide entirely rather than becoming a
-  hamburger menu. Sections remain reachable by scrolling and the monogram returns
-  to top.
-- `content/zh.json` must keep byte-identical keys to `en.json`. A missing key
-  renders as empty rather than falling back to English.
-
----
-
-## License
-
-Code: do as you like. Content, images, and CV: yours — replace before publishing.
+Worth keeping when you make changes: visible keyboard focus outlines, the active
+nav link marked for screen readers, labels on every icon-only button, image alt
+text taken from the JSON, and reduced motion for visitors who turn off animations
+in their system settings. If you add an icon-only button, give it an `aria-label`,
+or screen readers announce it as nothing.

@@ -165,3 +165,13 @@
 }
 .modal-body ul, .modal-body ol { margin-bottom: var(--s4); padding-left: var(--s5); }
 .modal-body li { margin-bottom: var(--s2); }
+
+/* ── coming-soon label (non-clickable) ──────────── */
+.soon-pill {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em;
+  padding: 0.4rem 0.85rem; border-radius: var(--pill);
+  border: 1px dashed var(--border); color: var(--muted);
+  cursor: default; user-select: none;
+}
+.soon-pill::before { content: "●"; font-size: 0.6em; color: var(--amber); }

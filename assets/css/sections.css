@@ -230,3 +230,29 @@
   .tcard { flex-direction: column; gap: var(--s3); }
   .tcard .meta { text-align: left; }
 }
+
+/* ── contact: photo background with a theme-colored wash so text stays readable ── */
+#contact {
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--bg-alt) 88%, transparent) 0%,
+      color-mix(in srgb, var(--bg-alt) 62%, transparent) 100%),
+    url("../img/contact/brady-contact.jpg") center 25% / cover no-repeat,
+    var(--bg-alt);
+}
+#contact .connect {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+
+/* coming-soon project image (no photo yet) */
+.pcard-placeholder {
+  min-height: 11rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3);
+  background: linear-gradient(135deg, var(--surface), var(--bg-alt));
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-family: var(--sans); font-size: var(--fs-kicker); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.pcard-placeholder svg { width: 40px; height: 40px; opacity: 0.7; }
