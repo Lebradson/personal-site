@@ -154,7 +154,7 @@ personal-site/
 │  │  └─ ui.js             progress bar, nav highlighting, back-to-top, collapsible sections
 │  ├─ img/                 images, one folder per part of the site (see Images)
 │  ├─ files/               resume PDF(s)
-│  └─ svg/                 favicon and watermark
+│  └─ svg/                 watermark (favicon.svg is the old, unused template icon)
 └─ .vscode/                editor settings (format on save, Live Server port)
 ```
 
@@ -297,6 +297,7 @@ Images are grouped by where they appear on the site:
 ```
 assets/img/
 ├─ profile/                       hero portrait (also the link-preview image)
+├─ icon/                          site icon (browser tab, Google results, phone home screen)
 ├─ research/
 │  ├─ bioimpedance-v1/            Monitoring Muscle Fatigue (Version 1) — card image, also used by Version 3
 │  ├─ bioimpedance-v2/            Wearable Bioimpedance Device (Version 2)
@@ -333,6 +334,26 @@ assets/img/
   ```
 
 ---
+
+### Site icon
+
+The icon comes from `assets/img/icon/` and uses two versions of the "I PRODUCE"
+artwork:
+
+- **Small sizes** (`icon-32.png`, `icon-48.png`), used in browser tabs and Google
+  results: just "IP", cut from the artwork so it stays readable when tiny.
+  The square original is `ip-source.png`.
+- **Large sizes** (`icon-180.png` for the iPhone home screen, `icon-512.png` for
+  high-resolution screens): the full "I PRODUCE". The original is
+  `i-produce-source.png`.
+
+To regenerate a size from a square image:
+
+```bash
+sips -Z 48 -s format png square.png --out assets/img/icon/icon-48.png
+```
+
+Google can take days or weeks to show a new icon in search results.
 
 ## Changing the look
 
