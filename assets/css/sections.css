@@ -68,7 +68,6 @@
   gap: var(--s8);
   align-items: center;
   justify-items: center;
-  max-width: 52rem;
   margin: 0 auto;
   padding: var(--s8) 0 var(--s6);
 }
@@ -111,7 +110,7 @@
 }
 .about-body { color: var(--text); }
 .about-body strong { color: var(--ink); font-weight: 600; }
-.about-foot { font-size: var(--fs-sm); color: var(--faint); margin-top: var(--s5); }
+.about-foot { color: var(--muted); margin-top: var(--s4); }
 
 .news h3 { font-size: var(--fs-kicker); text-transform: uppercase;
            letter-spacing: 0.1em; font-family: var(--sans);
@@ -120,6 +119,19 @@
 .news li { padding: var(--s3) 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
 .news li:last-child { border-bottom: 0; }
 .news .date { color: var(--accent); font-weight: 700; margin-right: var(--s2); }
+
+/* ── experience ─────────────────────────────────── */
+.exp-list { display: flex; flex-direction: column; gap: var(--s4); }
+.xcard { padding: var(--s5); }
+.xcard-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); }
+.xcard h4 { font-family: var(--sans); font-size: var(--fs-body); font-weight: 700; color: var(--ink); margin-bottom: var(--s1); }
+.xorg { font-size: var(--fs-sm); color: var(--accent); font-weight: 600; margin: 0; }
+.xdate { font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; flex: none; }
+.xsummary { font-size: var(--fs-sm); font-style: italic; color: var(--muted); margin: var(--s3) 0 0; }
+.xcard ul { margin: var(--s3) 0 0; padding-left: 1.1rem; font-size: var(--fs-sm); color: var(--muted); }
+.xcard li + li { margin-top: var(--s2); }
+.xcard strong { color: var(--ink); }
+@media (max-width: 48rem) { .xcard-head { flex-direction: column; gap: var(--s1); } }
 
 /* ── research grid ──────────────────────────────── */
 .research-intro { font-size: var(--fs-body); color: var(--muted); max-width: 48rem; margin-bottom: var(--s5); }
@@ -185,6 +197,11 @@
 .tcard-media .tcard-body p { font-size: var(--fs-sm); color: var(--muted); }
 .tcard-media .tcard-body .meta { font-size: var(--fs-sm); color: var(--faint); text-align: right; white-space: nowrap; flex: none; }
 
+/* outreach: one shared photo carousel, programs side by side underneath */
+.outreach-programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s4); }
+.outreach-programs .tcard { flex-direction: column; gap: var(--s3); }
+.outreach-programs .tcard .meta { text-align: left; white-space: normal; }
+
 @media (max-width: 48rem) {
   .tcard-media .tcard-body { flex-direction: column; gap: var(--s3); }
   .tcard-media .tcard-body .meta { text-align: left; }
@@ -211,7 +228,7 @@
 .footer { text-align: center; padding: var(--s7) 0 var(--s8); border-top: 1px solid var(--border); }
 .footer .socials { display: flex; justify-content: center; gap: var(--s3); margin-bottom: var(--s5); }
 .footer .copy { font-size: var(--fs-sm); color: var(--muted); }
-.footer .updated { font-size: 0.8rem; color: var(--faint); margin-top: var(--s1); }
+.footer .updated { font-size: 0.8rem; color: var(--muted); margin-top: var(--s1); }
 
 /* ── responsive ─────────────────────────────────── */
 @media (max-width: 62rem) {

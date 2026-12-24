@@ -47,6 +47,7 @@ comes back by changing one or two lines.
 | Podcast episodes (Creative → Producer Mindset) | `content/en.json` → `creative.producer.comingSoon` | Delete the line, or release episodes one at a time |
 | Debunking videos (Creative → Debunking) | `content/en.json` → `creative.debunking.comingSoon` | Delete the line, or release videos one at a time |
 | Podcast (mic) social icon | `content/en.json` → `hero.socials`, the `mic` entry has an empty `url` | Fill in the URL |
+| YouTube social icon | `content/en.json` → `hero.socials`, the `youtube` entry has an empty `url` | Put back `https://www.youtube.com/@bradysouma9861/` |
 | French version and FR button | `assets/js/i18n.js` (`LANGS`) and `index.html` (`hidden` on `#lang-btn`) | Change both, see below |
 | "Initiatives I Produce" subsection (Outreach) | Commented out in `index.html` and `assets/js/render.js` | Uncomment both, see below |
 
@@ -91,7 +92,7 @@ Before releasing any item, give it real values for:
 ### Social icons
 
 Any entry in `hero.socials` with an empty `"url"` is hidden, both in the hero and in
-the footer. The podcast (mic) icon is hidden this way. Fill in its URL and it
+the footer. The podcast (mic) and YouTube icons are hidden this way. Fill in its URL and it
 appears.
 
 ### French version
@@ -188,12 +189,24 @@ Everything else is shown as plain text, so characters like `<` and `&` are safe.
 - `hero`: the greeting (`kicker`), schools (`affiliation`), keywords, the Email and
   CV buttons (`actions`), and the social icons (`socials`). The CV opens in a new tab.
   A social icon with an empty `url` is hidden.
-- `about`: the headline (`thesis`), `paragraphs`, and the small `footnote`.
+- `about`: `paragraphs` and the closing `footnote` (same size as the paragraphs).
+  An optional large headline, `thesis`, is currently removed; add it back to show it.
 - `news`: Life Updates, newest first: `{ "date": "Sep 2026", "text": "..." }`
+
+### Experience (`professional.experience`)
+
+An `intro` line and a list of roles, newest first. Each role has `org`, `role`,
+`place`, `date`, an optional italic `summary`, and `points` (bullets, markdown allowed):
+
+```json
+{ "org": "Apple", "role": "Engineering Intern, Motion Sensing", "place": "Cupertino, CA",
+  "date": "Summer 2025", "points": ["...", "..."] }
+```
 
 ### Research projects (`professional.research.items`)
 
-Cards appear in the order they are listed. Research images are shown whole,
+Cards appear in the order they are listed. Keep the newest project first (the same
+goes for engineering projects). Research images are shown whole,
 without cropping, which suits diagrams.
 
 ```json
@@ -273,10 +286,13 @@ The `intro` and `items` fields in these sections are not shown anywhere on the p
 
 ### Outreach (`outreach.community.items`)
 
-Each card has `title`, `meta` (shown on the right, for example place and years),
-`body`, and an `imageCarousel` of photos:
-`{ "image": "...", "caption": "optional", "alt": "optional" }`.
-The photos rotate automatically every 6 seconds.
+Every program's photos are combined into **one** carousel at the top of the
+section, and each photo is captioned with its program's title unless it has its own
+caption. The programs are listed as small cards below it.
+
+Each program has `title`, `meta` (for example place and years), `body`, and an
+`imageCarousel` of photos: `{ "image": "...", "caption": "optional", "alt": "optional" }`.
+The photos rotate automatically every 5 seconds.
 
 ### Contact (`contact`)
 

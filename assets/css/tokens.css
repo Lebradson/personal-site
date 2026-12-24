@@ -7,7 +7,7 @@
   --ink:        #101010;
   --text:       #1A1A1A;
   --muted:      #5E5A55;
-  --faint:      #8B857F;
+  --faint:      #6F6A64; /* 5.3:1 on white, meets WCAG AA */
 
   --accent:     #111111;
   --accent-ink: #1B1B1B;

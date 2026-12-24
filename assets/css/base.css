@@ -29,15 +29,6 @@ p { margin: 0 0 var(--s4); }
 p:last-child { margin-bottom: 0; }
 img { max-width: 100%; display: block; }
 
-/* justified body copy — About section only */
-#about .thesis,
-#about .about-body p,
-#about .about-foot {
-  text-align: justify;
-  text-align-last: left;
-  hyphens: auto;
-}
-
 a { color: var(--ink); text-decoration: none; }
 a:hover { color: var(--muted); }
 

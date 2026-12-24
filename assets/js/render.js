@@ -48,7 +48,7 @@ function renderHero(d) {
 
   $("hero").innerHTML = `
     <div class="portrait-wrap">
-      <img class="portrait" src="${esc(m.portrait)}" alt="${esc(m.name)}">
+      <img class="portrait" src="${esc(m.portrait)}" alt="Headshot of ${esc(m.name)}">
     </div>
     <div>
       <p class="kicker">${esc(h.kicker)}</p>
@@ -70,7 +70,7 @@ function renderAbout(d) {
   const a = d.about;
   const thesis = (a.thesis || "").replace(/\{(.+?)\}/g, '<strong>$1</strong>');
   $("about-main").innerHTML = `
-    <p class="thesis">${thesis}</p>
+    ${thesis ? `<p class="thesis">${thesis}</p>` : ""}
     <div class="about-body">${(a.paragraphs || []).map((p) => `<p>${md(p)}</p>`).join("")}</div>
     ${a.footnote ? `<p class="about-foot">${md(a.footnote)}</p>` : ""}`;
 
@@ -78,6 +78,24 @@ function renderAbout(d) {
     <h3>${esc(d.ui.news)}</h3>
     <ul>${(d.news || []).map((n) =>
       `<li><span class="date">${esc(n.date)}</span>${md(n.text)}</li>`).join("")}</ul>`;
+}
+
+/* ── experience (roles, newest first) ─────────── */
+function renderExperience(d) {
+  const x = d.professional?.experience;
+  $("experience-intro").innerHTML = md(x?.intro || "");
+  $("experience-list").innerHTML = (x?.items || []).map((e) => `
+    <article class="card xcard">
+      <div class="xcard-head">
+        <div>
+          <h4>${esc(e.role)}</h4>
+          <p class="xorg">${esc(e.org)}${e.place ? ` · ${esc(e.place)}` : ""}</p>
+        </div>
+        <span class="xdate">${esc(e.date)}</span>
+      </div>
+      ${e.summary ? `<p class="xsummary">${md(e.summary)}</p>` : ""}
+      ${(e.points || []).length ? `<ul>${e.points.map((p) => `<li>${md(p)}</li>`).join("")}</ul>` : ""}
+    </article>`).join("");
 }
 
 /* ── research ─────────────────────────────────── */
@@ -270,39 +288,35 @@ function renderCreative(d) {
 }
 
 /* ── outreach (initiatives + community) ──────── */
-function outreachCard(item) {
-  const photos = item.imageCarousel || [];
-  const body = `<div><h4>${esc(item.title)}</h4><p>${md(item.body)}</p></div>
-    <div class="meta">${esc(item.meta)}</div>`;
-
-  if (photos.length === 0) {
-    return `<article class="card tcard">${body}</article>`;
-  }
-
+/* All programs share one photo carousel (each photo is captioned with its
+   program); the programs themselves are listed as compact cards below it. */
+function renderOutreach(d) {
+  // "I Produce Initiatives" subsection is commented out in index.html for now
+  const items = d.outreach?.community?.items || [];
+  const photos = items.flatMap((it) => (it.imageCarousel || []).map((p) => ({
+    ...p, caption: p.caption || it.title, alt: p.alt || `${it.title} photo` })));
   const nav = photos.length > 1 ? `
       <button class="carousel-nav carousel-prev" aria-label="Previous photo">${svg("chevLeft")}</button>
       <button class="carousel-nav carousel-next" aria-label="Next photo">${svg("chevRight")}</button>
       <div class="carousel-dots"></div>` : "";
-
-  return `<article class="card tcard-media">
-      <div class="carousel outreach-carousel" data-autoplay="true" data-interval="6000">
-        <div class="carousel-track">
-          ${photos.map((p) => `
-            <div class="carousel-item is-image">
-              <img src="${esc(p.image)}" alt="${esc(p.alt || item.title)}" loading="lazy">
-              ${p.caption ? `<div class="carousel-item-caption">${md(p.caption)}</div>` : ""}
-            </div>`).join("")}
-        </div>
-        ${nav}
+  const carousel = photos.length ? `
+    <div class="carousel outreach-carousel" data-autoplay="true" data-interval="5000">
+      <div class="carousel-track">
+        ${photos.map((p) => `
+          <div class="carousel-item is-image">
+            <img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy">
+            <div class="carousel-item-caption">${md(p.caption)}</div>
+          </div>`).join("")}
       </div>
-      <div class="tcard-body">${body}</div>
-    </article>`;
-}
-
-function renderOutreach(d) {
-  // "I Produce Initiatives" subsection is commented out in index.html for now
-  // $("initiatives-list").innerHTML = (d.outreach?.initiatives?.items || []).map(outreachCard).join("");
-  $("community-list").innerHTML = (d.outreach?.community?.items || []).map(outreachCard).join("");
+      ${nav}
+    </div>` : "";
+  $("community-list").innerHTML = `${carousel}
+    <div class="outreach-programs">${items.map((it) => `
+      <article class="card tcard">
+        <div><h4>${esc(it.title)}</h4><p>${md(it.body)}</p></div>
+        <div class="meta">${esc(it.meta)}</div>
+      </article>`).join("")}
+    </div>`;
 }
 
 /* ── contact + footer ─────────────────────────── */
@@ -336,6 +350,7 @@ function renderContact(d) {
 export function renderAll(d) {
   renderHero(d);
   renderAbout(d);
+  renderExperience(d);
   renderResearch(d);
   renderProjects(d);
   renderCreative(d);
