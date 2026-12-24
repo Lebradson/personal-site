@@ -218,6 +218,9 @@ function attachModalHandlers(d) {
     $("modal-body").innerHTML = renderDetails(item);
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+    // start every project at the top, not where the last one was scrolled to
+    modal.querySelector(".modal-content").scrollTop = 0;
+    $("modal-body").scrollTop = 0;
   }
   
   openBtns.forEach(btn => {
