@@ -34,7 +34,7 @@ export function initScrollSpy() {
 }
 
 /** Collapsible headers: whole sections (Creative / Outreach) and the
- *  Research and Engineering Projects subsections. Each button collapses only
+ *  Experience, Research and Engineering Projects subsections. Each button collapses only
  *  its own block. */
 export function initSectionToggles() {
   document.querySelectorAll(".section-toggle").forEach((btn) => {
