@@ -212,7 +212,7 @@
 
 /* ── contact ────────────────────────────────────── */
 #contact { background: var(--bg-alt); }
-.contact-grid { display: grid; grid-template-columns: 1fr minmax(0, 20rem); gap: var(--s8); align-items: end; }
+.contact-grid { display: grid; grid-template-columns: 1fr minmax(0, 20rem); gap: var(--s8); align-items: start; }
 /* keep "Let's Connect" at the far right so it stays clear of the face in the background photo */
 .contact-rows { display: flex; flex-direction: column; gap: var(--s5); }
 .crow { display: flex; gap: var(--s4); align-items: flex-start; }
