@@ -69,8 +69,8 @@
     "footnote": "BS in Electrical Engineering and Computer Science, Howard University (2025). MS in Bioengineering and Electrical Engineering, Georgia Tech (2027)."
   },
   "news": [
-    { "date": "Aug 2026", "text": "Wrapped up my fourth internship at Apple, this time on the Health Sensing Hardware team, studying how ambient light affects Apple Watch health-sensing features. Read more in my [LinkedIn post](https://www.linkedin.com/in/brady-souma/)." },
-    { "date": "May 2026", "text": "Finished my first year at Georgia Tech, including the tapeout of a 10-bit SAR ADC in 65 nm CMOS. Halfway through my master's and on track to graduate in 2027." },
+    { "date": "Aug 2026", "text": "Finished up my fourth internship at Apple, on the Health Sensing Hardware team, studying how ambient light affects Apple Watch health-sensing features." },
+    { "date": "May 2026", "text": "Finished my second tapeout:  a 10-bit SAR ADC in 65 nm CMOS. This complements my first digital tapeout at Howard University." },
     { "date": "Aug 2025", "text": "Started my M.S. at Georgia Tech and joined a wearables research lab as a Graduate Research Assistant." },
     { "date": "May 2025", "text": "Graduated from Howard University with a B.S. in Electrical Engineering. Our EMG fatigue-monitoring wearable took **1st place** in the senior capstone." }
   ],
