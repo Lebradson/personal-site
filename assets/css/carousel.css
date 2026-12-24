@@ -195,14 +195,22 @@
   right: var(--s3);
 }
 
+/* creative carousels: wider side padding gives the arrows their own gutter,
+   so the left arrow sits beside the artwork instead of on top of it */
+@media (min-width: 48.01rem) {
+  #creative .carousel-item.is-podcast,
+  #creative .carousel-item.is-video { padding: var(--s6) var(--s7); }
+  #creative .carousel-prev { left: var(--s1); padding: var(--s2); }
+  #creative .carousel-next { right: var(--s1); padding: var(--s2); }
+}
+
 /* ── carousel dots ─────────────────────────── */
 .carousel-dots {
   display: flex;
   justify-content: center;
   gap: var(--s2);
-  margin-top: var(--s5);
   list-style: none;
-  margin: 0;
+  margin: var(--s4) 0 0;  /* space between the card and the dots */
   padding: 0;
 }
 

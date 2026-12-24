@@ -33,13 +33,15 @@ export function initScrollSpy() {
   map.forEach((_a, sec) => io.observe(sec));
 }
 
-/** Collapsible section headers (Professional / Creative / Outreach). */
+/** Collapsible headers: whole sections (Creative / Outreach) and the
+ *  Research and Engineering Projects subsections. Each button collapses only
+ *  its own block. */
 export function initSectionToggles() {
   document.querySelectorAll(".section-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       const wasExpanded = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!wasExpanded));
-      btn.closest(".section").toggleAttribute("data-collapsed", wasExpanded);
+      btn.closest(".subsection, .section").toggleAttribute("data-collapsed", wasExpanded);
     });
   });
 }

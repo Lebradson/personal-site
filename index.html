@@ -65,12 +65,8 @@
   </section>
 
   <section class="section" id="professional">
-    <button class="section-head section-toggle" aria-expanded="true" aria-controls="professional-body">
-      <h2 data-i18n="head.professional">Professional</h2>
-      <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
-    <div class="section-body" id="professional-body"><div class="section-body-inner">
+    <div class="section-head"><h2 data-i18n="head.professional">Professional</h2></div>
+    <div>
 
       <div class="subsection">
         <h3 data-i18n="ui.experience">Experience</h3>
@@ -79,18 +75,30 @@
       </div>
 
       <div class="subsection">
-        <h3 data-i18n="ui.research">Research</h3>
-        <p class="research-intro" id="research-intro"></p>
-        <div class="projects-list" id="research-grid"></div>
+        <button class="section-toggle sub-toggle" aria-expanded="true" aria-controls="research-body">
+          <h3 data-i18n="ui.research">Research</h3>
+          <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="research-body"><div class="section-body-inner">
+          <p class="research-intro" id="research-intro"></p>
+          <div class="projects-list" id="research-grid"></div>
+        </div></div>
       </div>
 
       <div class="subsection">
-        <h3 data-i18n="ui.engineering">Engineering</h3>
-        <p class="research-intro" id="projects-note"></p>
-        <div class="projects-list" id="projects-list"></div>
+        <button class="section-toggle sub-toggle" aria-expanded="true" aria-controls="engineering-body">
+          <h3 data-i18n="ui.engineering">Engineering</h3>
+          <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="engineering-body"><div class="section-body-inner">
+          <p class="research-intro" id="projects-note"></p>
+          <div class="projects-list" id="projects-list"></div>
+        </div></div>
       </div>
 
-    </div></div>
+    </div>
   </section>
 
   <section class="section" id="creative">

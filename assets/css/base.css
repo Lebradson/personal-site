@@ -63,13 +63,13 @@ a:hover { color: var(--muted); }
   margin-top: var(--s4); font-style: italic;
 }
 
-/* collapsible section header (Professional / Creative / Outreach) */
+/* collapsible headers (Creative / Outreach sections, Research / Engineering subsections) */
 .section-toggle {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
   width: 100%; background: none; border: 0; padding: 0; margin: 0;
   cursor: pointer; text-align: left; font: inherit; color: inherit;
 }
-.section-toggle:hover h2 { color: var(--accent); }
+.section-toggle:hover h2, .section-toggle:hover h3 { color: var(--accent); }
 .section-chev {
   width: 24px; height: 24px; flex: none; color: var(--muted);
   transition: transform 0.3s var(--ease), color 0.2s var(--ease);
@@ -83,7 +83,7 @@ a:hover { color: var(--muted); }
   transition: grid-template-rows 0.35s var(--ease);
 }
 .section-body-inner { overflow: hidden; min-height: 0; }
-.section[data-collapsed] .section-body { grid-template-rows: 0fr; }
+[data-collapsed] > .section-body { grid-template-rows: 0fr; }
 
 @media print {
   .section-chev { display: none; }

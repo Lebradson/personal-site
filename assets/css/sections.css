@@ -148,6 +148,9 @@
 }
 .subsection:last-child { margin-bottom: 0; }
 .subsection > h3 { font-size: var(--fs-h3); margin-bottom: var(--s3); }
+.sub-toggle { margin-bottom: var(--s3); }
+.sub-toggle h3 { font-size: var(--fs-h3); margin: 0; transition: color 0.2s var(--ease); }
+.subsection[data-collapsed] .sub-toggle { margin-bottom: 0; }
 .rcard-img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
 .rcard-body { padding: var(--s5); }
 .rcard-kicker { margin-bottom: var(--s3); }
