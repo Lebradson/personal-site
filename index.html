@@ -41,7 +41,7 @@
     <ul class="nav-links">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#professional" data-i18n="nav.professional">Professional</a></li>
-      <li><a href="#creative" data-i18n="nav.creative">Creative</a></li>
+      <li hidden><a href="#creative" data-i18n="nav.creative">Creative</a></li>
       <li><a href="#outreach" data-i18n="nav.outreach">Outreach</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
@@ -101,7 +101,8 @@
     </div>
   </section>
 
-  <section class="section" id="creative">
+  <!-- Creative is hidden on main only; it stays visible on the december-changes branch -->
+  <section class="section" id="creative" hidden>
     <button class="section-head section-toggle" aria-expanded="true" aria-controls="creative-body">
       <h2 data-i18n="head.creative">Creative</h2>
       <svg class="section-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
